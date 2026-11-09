@@ -1,0 +1,37 @@
+name: Denní meníčka
+
+on:
+  schedule:
+    - cron: "15 9 * * 1-5" # 10:15 CET / 11:15 CEST, Mon-Fri
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Scrape menicka.cz (1 request)
+        run: python scripts/scrape_menicka.py
+      - name: Match to OSM
+        run: python scripts/match_menicka.py data/menus/$(date +%F).json
+      - name: Push to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python scripts/push_supabase.py restaurants
+          python scripts/push_supabase.py menus data/menus/$(date +%F).json
+      - name: Commit menu snapshot
+        run: |
+          git config user.name "menicka-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/menus data/menicka_osm_map.csv data/restaurants.json
+          git diff --cached --quiet || git commit -m "data: menus $(date +%F)"
+          git push
