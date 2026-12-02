@@ -36,15 +36,19 @@ python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
 
 ## Zprovoznění
 
-1. **Supabase**: nový projekt (region Frankfurt), v SQL editoru spustit `supabase/migrations/0001_init.sql`.
+1. **Supabase**: nový projekt (region Frankfurt), v SQL editoru spustit `supabase/migrations/0001_init.sql`
+   a pak `0002_ocr_tags.sql` (štítky jídel, fotky menu).
    V Authentication > Sign In / Providers zapnout *Allow anonymous sign-ins*.
 2. **Turnstile** (doporučeno proti spamu): v Cloudflare vytvořit widget, *site key* do
    `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, *secret* do Supabase Authentication > Attack Protection > CAPTCHA (Turnstile).
 3. `.env.local` podle `.env.example`, pak naplnit databázi příkazy `push_supabase.py` výše.
 4. `npm install && npm run dev`.
 5. **Vercel**: importovat repo z GitHubu, nastavit `NEXT_PUBLIC_*` proměnné.
-6. **GitHub Actions**: secrets `SUPABASE_URL` a `SUPABASE_SERVICE_ROLE_KEY`; workflow `Denní meníčka`
-   běží v pracovní dny v 10:15 SEČ a commituje snapshot menu do `data/menus/`.
+6. **GitHub Actions**: secrets `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` a `GEMINI_API_KEY`; workflow `Denní meníčka`
+   běží v pracovní dny v 10:15 SEČ, označí jídla štítky a commituje snapshot menu do `data/menus/`.
+   Push změn ve `.github/workflows/` potřebuje token se scope `workflow` (`gh auth refresh -h github.com -s workflow`).
+7. **Izochrony a OCR** (jen server, Vercel env): `ORS_API_KEY` z account.heigit.org, `GEMINI_API_KEY` z aistudio.google.com.
+   Bez ORS se kreslí kruh podle odhadu chůze, bez Gemini se tlačítko na focení menu ozve chybou 503.
 
 Bez proměnných Supabase aplikace běží jen pro čtení nad `data/*.json` (mapa, menu, SEO stránky, bez hodnocení).
 
@@ -54,15 +58,23 @@ Bez proměnných Supabase aplikace běží jen pro čtení nad `data/*.json` (ma
 - `src/app/restaurace/[slug]`: detail podniku, menu, hodnocení, JSON-LD `Restaurant` + `Menu`
 - `src/app/jidlo/[slug]`: detail jídla, historie cen, hodnocení a fotky
 - `src/app/hodnotit/[dishId]`: formulář hodnocení s fotkou (zmenšení na 1600 px WebP v prohlížeči)
+- `src/app/api/isochrone`: izochrony 5/10/15 min pěšky (openrouteservice, záložní kruh), `src/lib/isochrone.ts`
+- `src/app/api/ocr` + `src/components/MenuOcr.tsx`: menu z fotky tabule (Gemini), potvrzení přes RPC `confirm_menu_submission`
+- `src/lib/taste.ts`, `src/components/TasteQuiz.tsx`: denní kvíz „Na co mám chuť?“, štítky jídel
+- `scripts/tag_dishes.py`: štítky pro jídla z menicka.cz (Gemini, v denním workflow)
 - `src/lib/data.ts`: čtení dat (Supabase nebo záložní JSON), cache po hodinách s tagy
 - `public/sw.js`: service worker (offline stránky, cache dlaždic a fotek)
 - `supabase/migrations/0001_init.sql`: schéma, RLS, limity (30 hodnocení a 20 fotek za 24 h, 1 hodnocení jídla denně)
+- `supabase/migrations/0002_ocr_tags.sql`: `dishes.tags`, `menu_submissions` (10 fotek menu za 24 h), RPC pro OCR a štítky
+- `docs/zprava.md`: semestrální zpráva, `docs/build.sh` z ní udělá DOCX a PDF do `docs/out/`
 
-## Plán po prezentaci
+Testy: `npm test` (Vitest).
 
-- OCR fotky tabule s menu (Gemini Flash) a štítky jídla z fotky
-- Izochrona „kam stihnu za pauzu“ (OpenRouteService, 5/10/15 min pěšky)
-- Doporučování podle hodnocení, vzdálenosti a štítků
+## Další vývoj
+
+- doporučování podle hodnocení a polohy (`restaurants_within` v PostGIS)
+- izochrony z vlastní pěší sítě OSM (pgRouting), pokud openrouteservice nebude dostupný
+- ověřování menu z fotek dalšími uživateli
 
 ## Licence dat
 
