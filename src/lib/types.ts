@@ -53,3 +53,10 @@ export type RestaurantPin = Pick<Restaurant, "id" | "slug" | "name" | "amenity" 
   avg_rating: number | null;
   cheapest: number | null;
 };
+
+/** One dish on today's menu with its score, for matching on the home page. */
+export type TodayDish = Pick<MenuItem, "dish_id" | "slug" | "name" | "category" | "price"> & {
+  restaurant_id: number;
+  n_reviews: number;
+  avg_rating: number | null;
+};

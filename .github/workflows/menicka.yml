@@ -11,6 +11,8 @@ permissions:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Prague # date +%F and the scraper's default date follow the Czech day
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,10 +20,13 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
       - name: Scrape menicka.cz (1 request)
+        id: scrape
         run: python scripts/scrape_menicka.py
       - name: Match to OSM
+        if: steps.scrape.outputs.skipped != 'true'
         run: python scripts/match_menicka.py data/menus/$(date +%F).json
       - name: Push to Supabase
+        if: steps.scrape.outputs.skipped != 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -29,6 +34,7 @@ jobs:
           python scripts/push_supabase.py restaurants
           python scripts/push_supabase.py menus data/menus/$(date +%F).json
       - name: Commit menu snapshot
+        if: steps.scrape.outputs.skipped != 'true'
         run: |
           git config user.name "menicka-bot"
           git config user.email "actions@users.noreply.github.com"

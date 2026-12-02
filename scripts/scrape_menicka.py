@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
+import sys
 import json
 import re
 
@@ -136,6 +138,15 @@ def parse(html: str) -> list[dict]:
     return out
 
 
+PAGE_DATE_RE = re.compile(r"id='datepicker_main'\s+value='[^0-9']*(\d{1,2})\.(\d{1,2})\.(\d{4})'")
+
+
+def page_date(html: str) -> dt.date | None:
+    """Day the listing shows (the date picker value, e.g. 'Pondělí 9.11.2026')."""
+    m = PAGE_DATE_RE.search(html)
+    return dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", help="parse a saved listing instead of downloading")
@@ -143,6 +154,16 @@ def main() -> None:
     args = ap.parse_args()
 
     html = open(args.html, encoding="utf-8").read() if args.html else http_get(LISTING).text
+    shown = page_date(html)
+    if shown is None:
+        sys.exit("menicka.cz: date picker not found, layout changed? Nothing saved.")
+    if shown.isoformat() != args.date:
+        # before the morning update the listing still shows the previous day; not an error
+        print(f"menicka.cz shows {shown.isoformat()}, expected {args.date}. Nothing saved.")
+        if gh_out := os.environ.get("GITHUB_OUTPUT"):
+            with open(gh_out, "a") as f:
+                f.write("skipped=true\n")
+        return
     menus = parse(html)
     out_dir = DATA / "menus"
     out_dir.mkdir(parents=True, exist_ok=True)

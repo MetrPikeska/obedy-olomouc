@@ -8,7 +8,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { HAS_SUPABASE, SUPABASE_ANON_KEY, SUPABASE_URL, pragueToday } from "./config";
 import { slugify } from "./slug";
-import type { Dish, MenuItem, Restaurant, RestaurantPin, Review, Score } from "./types";
+import type { Dish, MenuItem, Restaurant, RestaurantPin, Review, Score, TodayDish } from "./types";
 
 /*
  * Read-only data access for server components.
@@ -326,4 +326,41 @@ export async function getDishSlugs(): Promise<{ slug: string; updated: string }[
   }
   const { data } = await db().from("dishes").select("slug,created_at").limit(5000);
   return (data ?? []).map((d) => ({ slug: d.slug, updated: d.created_at.slice(0, 10) }));
+}
+
+/** Every dish on today's menus, for the taste quiz on the home page. */
+export async function getTodayDishes(): Promise<TodayDish[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("menus", "restaurants");
+  if (!HAS_SUPABASE) {
+    const s = await loadStatic();
+    return [...s.menus.entries()].flatMap(([rid, items]) =>
+      items.map((m) => ({
+        dish_id: m.dish_id,
+        slug: m.slug,
+        name: m.name,
+        category: m.category,
+        price: m.price,
+        restaurant_id: rid,
+        n_reviews: 0,
+        avg_rating: null,
+      })),
+    );
+  }
+  const sb = db();
+  const { data, error } = await sb
+    .from("today_menu_items")
+    .select("dish_id,slug,name,category,price,restaurant_id");
+  if (error) throw error;
+  const ids = (data ?? []).map((d) => d.dish_id);
+  const { data: scores } = ids.length
+    ? await sb.from("dish_scores").select("dish_id,n_reviews,avg_rating").in("dish_id", ids).gt("n_reviews", 0)
+    : { data: [] };
+  const by = new Map((scores ?? []).map((s) => [s.dish_id as number, s]));
+  return (data ?? []).map((d) => ({
+    ...(d as Omit<TodayDish, "n_reviews" | "avg_rating">),
+    n_reviews: by.get(d.dish_id)?.n_reviews ?? 0,
+    avg_rating: by.get(d.dish_id)?.avg_rating ?? null,
+  }));
 }

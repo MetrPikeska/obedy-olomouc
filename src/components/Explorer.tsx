@@ -4,11 +4,14 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 
-import { AMENITY_LABEL, OLOMOUC_CENTER } from "@/lib/config";
+import { AMENITY_LABEL, OLOMOUC_CENTER, pragueToday } from "@/lib/config";
 import { slugify } from "@/lib/slug";
-import type { RestaurantPin } from "@/lib/types";
+import { classify, MIN_MAIN_PRICE, prefsSummary, type TastePrefs } from "@/lib/taste";
+import { saveTastePrefs, useTastePrefs } from "@/lib/taste-store";
+import type { RestaurantPin, TodayDish } from "@/lib/types";
 
 import { ArrowBox, Icon, Score, walkMinutes } from "./sign";
+import { TasteQuiz } from "./TasteQuiz";
 
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,
@@ -16,6 +19,36 @@ const MapView = dynamic(() => import("./MapView"), {
 });
 
 const BOARD_ROWS = 6;
+const MATCH_ROWS = 8;
+const PER_PLACE = 2;
+
+type Match = TodayDish & { place: RestaurantPin & { min: number } };
+
+/** Dishes that fit today's preferences, best first, at most two per place. */
+function matchDishes(dishes: TodayDish[], places: Map<number, RestaurantPin & { min: number }>, p: TastePrefs): Match[] {
+  const scored: (Match & { rank: number })[] = [];
+  for (const d of dishes) {
+    const place = places.get(d.restaurant_id);
+    if (!place) continue;
+    const kinds = classify(d.name, d.category);
+    if (kinds.size === 0) continue;
+    const wantSoup = p.kinds.includes("polevka");
+    if (d.category === "soup" ? !wantSoup : p.kinds.length > 0 && !p.kinds.some((k) => kinds.has(k))) continue;
+    if (d.category !== "soup" && d.price && d.price < MIN_MAIN_PRICE) continue;
+    if (p.maxMin && place.min > p.maxMin) continue;
+    if (p.maxPrice && d.price && d.price > p.maxPrice) continue;
+    const rated = p.preferRated && d.n_reviews > 0 && d.avg_rating ? d.avg_rating * 2 : 0;
+    const rank = rated - place.min * 0.15 - (d.price ? 0 : 0.6);
+    scored.push({ ...d, place, rank });
+  }
+  scored.sort((a, b) => b.rank - a.rank);
+  const perPlace = new Map<number, number>();
+  return scored.filter((m) => {
+    const n = perPlace.get(m.restaurant_id) ?? 0;
+    perPlace.set(m.restaurant_id, n + 1);
+    return n < PER_PLACE;
+  });
+}
 
 /** Prague wall clock for the board, updated every 20 s, empty on the server. */
 function subscribeClock(cb: () => void) {
@@ -31,13 +64,20 @@ function useClock() {
 type Origin = { at: [number, number]; label: string };
 const CENTER: Origin = { at: OLOMOUC_CENTER, label: "od Horního náměstí" };
 
-export function Explorer({ pins }: { pins: RestaurantPin[] }) {
+export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: TodayDish[] }) {
   const [onlyMenu, setOnlyMenu] = useState(true);
   const [q, setQ] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const [origin, setOrigin] = useState<Origin>(CENTER);
   const [locating, setLocating] = useState<"idle" | "busy" | "denied">("idle");
   const clock = useClock();
+  const prefs = useTastePrefs();
+  const [editing, setEditing] = useState(false);
+  const [byTaste, setByTaste] = useState(true);
+  const today = useSyncExternalStore(subscribeClock, pragueToday, () => "");
+  // undefined = not hydrated yet: keep the plain board, no flash of the quiz on the server render
+  const quiz = prefs !== undefined && (editing || !prefs || prefs.day !== today);
+  const tasteOn = Boolean(prefs && prefs.day === today && !prefs.skipped && !quiz);
 
   const withWalk = useMemo(
     () => pins.map((p) => ({ ...p, min: walkMinutes(origin.at, [p.lon, p.lat]) })),
@@ -49,20 +89,40 @@ export function Explorer({ pins }: { pins: RestaurantPin[] }) {
     [withWalk],
   );
 
+  const matches = useMemo(
+    () => (tasteOn && prefs ? matchDishes(dishes, new Map(withWalk.map((p) => [p.id, p])), prefs) : []),
+    [tasteOn, prefs, dishes, withWalk],
+  );
+  const matchIds = useMemo(
+    () => (tasteOn && byTaste ? new Set(matches.map((m) => m.restaurant_id)) : null),
+    [tasteOn, byTaste, matches],
+  );
+
   const visible = useMemo(() => {
     const needle = slugify(q);
     return withWalk
-      .filter((p) => (!onlyMenu || p.has_menu_today) && (!q || slugify(p.name).includes(needle)))
+      .filter(
+        (p) =>
+          (!onlyMenu || p.has_menu_today) &&
+          (!matchIds || matchIds.has(p.id)) &&
+          (!q || slugify(p.name).includes(needle)),
+      )
       .sort(
         (a, b) =>
           Number(b.has_menu_today) - Number(a.has_menu_today) ||
           a.min - b.min ||
           a.name.localeCompare(b.name, "cs"),
       );
-  }, [withWalk, onlyMenu, q]);
+  }, [withWalk, onlyMenu, matchIds, q]);
 
   const nMenu = pins.filter((p) => p.has_menu_today).length;
   const sel = selected ? withWalk.find((x) => x.slug === selected) : undefined;
+
+  function answer(p: TastePrefs) {
+    saveTastePrefs(p);
+    setEditing(false);
+    setByTaste(true);
+  }
 
   function locate() {
     if (!("geolocation" in navigator)) return setLocating("denied");
@@ -79,54 +139,108 @@ export function Explorer({ pins }: { pins: RestaurantPin[] }) {
 
   return (
     <div className="mx-auto grid max-w-[1600px] md:grid-cols-[440px_1fr] [grid-template-areas:'board'_'map'_'list'] md:[grid-template-areas:'board_map'_'list_map'] md:grid-rows-[auto_1fr]">
-      {/* LED departure board: nearest places serving lunch today */}
+      {/* LED departure board: daily taste quiz, dishes that fit, or the nearest places */}
       <section aria-labelledby="board-title" className="board text-led-text [grid-area:board]">
-        <div className="flex items-baseline justify-between gap-3 px-4 pt-4">
-          <h1 id="board-title" className="led text-[1.6rem] font-bold uppercase leading-none tracking-wide">
-            Dnes v poledne
-          </h1>
-          <span className="led text-[1.6rem] font-bold leading-none" aria-label={clock ? `Je ${clock}` : undefined}>
-            {clock}
-          </span>
-        </div>
-        <p className="mt-2 px-4 text-[0.85rem] text-[#c9cdd3]">
-          {nMenu} podniků zveřejnilo polední menu. Minuty pěšky {origin.label}, přibližně.
-        </p>
-        <ol className="mt-3 border-t border-[#2c2f33]">
-          {board.map((p, i) => (
-            <li key={p.id} className="board-row border-b border-[#2c2f33]" style={{ "--i": i } as React.CSSProperties}>
-              <Link
-                href={`/restaurace/${p.slug}`}
-                onMouseEnter={() => setSelected(p.slug)}
-                onFocus={() => setSelected(p.slug)}
-                className="grid grid-cols-[1fr_auto_4.2rem] items-baseline gap-3 px-4 py-2.5 hover:bg-[#1f2124]"
+        {quiz ? (
+          <TasteQuiz
+            key={prefs?.day ?? "new"}
+            initial={prefs ?? null}
+            today={today}
+            originLabel={origin === CENTER ? "počítat od mé polohy" : "od tebe"}
+            onLocate={locate}
+            locating={locating === "busy"}
+            onDone={answer}
+          />
+        ) : (
+          <>
+            <div className="flex items-baseline justify-between gap-3 px-4 pt-4">
+              <h1 id="board-title" className="led text-[1.6rem] uppercase leading-none">
+                {tasteOn ? "Tvůj oběd" : "Dnes v poledne"}
+              </h1>
+              <span className="led text-[1.6rem] leading-none" aria-label={clock ? `Je ${clock}` : undefined}>
+                {clock}
+              </span>
+            </div>
+            {tasteOn && prefs ? (
+              <p className="mt-2 px-4 text-[0.85rem] text-[#c9cdd3]" aria-live="polite">
+                {prefsSummary(prefs)}. {matches.length} jídel sedí, minuty pěšky {origin.label}.
+              </p>
+            ) : (
+              <p className="mt-2 px-4 text-[0.85rem] text-[#c9cdd3]" aria-live="polite">
+                {nMenu} podniků zveřejnilo polední menu. Minuty pěšky {origin.label}, přibližně.
+              </p>
+            )}
+            <ol className="mt-3 border-t border-[#2c2f33]">
+              {tasteOn
+                ? matches.slice(0, MATCH_ROWS).map((m, i) => (
+                    <li key={m.dish_id} className="board-row border-b border-[#2c2f33]" style={{ "--i": i } as React.CSSProperties}>
+                      <Link
+                        href={`/restaurace/${m.place.slug}`}
+                        onMouseEnter={() => setSelected(m.place.slug)}
+                        onFocus={() => setSelected(m.place.slug)}
+                        className="grid grid-cols-[1fr_auto_4.2rem] items-baseline gap-x-3 px-4 py-2.5 hover:bg-[#1f2124]"
+                      >
+                        <span className="min-w-0">
+                          <span className="led line-clamp-2 text-[1.1rem] leading-tight">{m.name}</span>
+                          <span className="mt-0.5 block truncate text-[0.8rem] font-semibold text-[#c9cdd3]">
+                            {m.place.name}
+                            {m.n_reviews > 0 && m.avg_rating
+                              ? ` · ${m.avg_rating.toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} z 5`
+                              : ""}
+                          </span>
+                        </span>
+                        <span className="led text-[1.05rem] opacity-80">{m.price ? `${m.price},-` : ""}</span>
+                        <span className="led text-right text-[1.1rem]">{m.place.min} min</span>
+                      </Link>
+                    </li>
+                  ))
+                : board.map((p, i) => (
+                    <li key={p.id} className="board-row border-b border-[#2c2f33]" style={{ "--i": i } as React.CSSProperties}>
+                      <Link
+                        href={`/restaurace/${p.slug}`}
+                        onMouseEnter={() => setSelected(p.slug)}
+                        onFocus={() => setSelected(p.slug)}
+                        className="grid grid-cols-[1fr_auto_4.2rem] items-baseline gap-3 px-4 py-2.5 hover:bg-[#1f2124]"
+                      >
+                        <span className="led truncate text-[1.15rem]">{p.name}</span>
+                        <span className="led text-[1.05rem] opacity-80">{p.cheapest ? `${p.cheapest},-` : ""}</span>
+                        <span className="led text-right text-[1.15rem]">{p.min} min</span>
+                      </Link>
+                    </li>
+                  ))}
+              {tasteOn && matches.length === 0 && (
+                <li className="px-4 py-4">
+                  <span className="led block text-[1.1rem]">Nic nesedí</span>
+                  <span className="mt-1 block text-sm text-[#c9cdd3]">Zkus delší cestu, vyšší cenu nebo jinou chuť.</span>
+                </li>
+              )}
+              {!tasteOn && board.length === 0 && (
+                <li className="led px-4 py-4 text-[1.1rem]">Na dnešek zatím žádné menu</li>
+              )}
+            </ol>
+            <div className="flex flex-wrap items-center gap-2 px-4 py-3">
+              <button
+                type="button"
+                onClick={() => setEditing(true)}
+                className="inline-flex items-center gap-2 bg-led px-3 py-2 text-sm font-semibold text-ink hover:bg-[#ffc24d]"
               >
-                <span className="led truncate text-[1.15rem] font-bold">{p.name}</span>
-                <span className="led text-[1.05rem] font-semibold opacity-80">
-                  {p.cheapest ? `${p.cheapest},-` : ""}
-                </span>
-                <span className="led text-right text-[1.15rem] font-bold">{p.min} min</span>
-              </Link>
-            </li>
-          ))}
-          {board.length === 0 && (
-            <li className="led px-4 py-4 text-[1.1rem] font-bold">Na dnešek zatím žádné menu</li>
-          )}
-        </ol>
-        <div className="flex items-center gap-3 px-4 py-3">
-          <button
-            type="button"
-            onClick={locate}
-            disabled={locating === "busy"}
-            className="inline-flex items-center gap-2 border border-[#3a3d42] px-3 py-2 text-sm font-semibold text-led-text hover:border-led disabled:opacity-60"
-          >
-            <Icon name="locate" className="size-4" />
-            {locating === "busy" ? "Zjišťuji polohu…" : origin === CENTER ? "Počítat od mé polohy" : "Aktualizovat polohu"}
-          </button>
-          {locating === "denied" && (
-            <span className="text-xs text-[#c9cdd3]">Poloha nedostupná, počítám od Horního náměstí.</span>
-          )}
-        </div>
+                {tasteOn ? "Změnit chuť" : "Na co mám chuť?"}
+              </button>
+              <button
+                type="button"
+                onClick={locate}
+                disabled={locating === "busy"}
+                className="inline-flex items-center gap-2 border border-[#3a3d42] px-3 py-2 text-sm font-semibold text-led-text hover:border-led disabled:opacity-60"
+              >
+                <Icon name="locate" className="size-4" />
+                {locating === "busy" ? "Zjišťuji polohu…" : origin === CENTER ? "Od mé polohy" : "Aktualizovat polohu"}
+              </button>
+              {locating === "denied" && (
+                <span className="text-xs text-[#c9cdd3]">Poloha nedostupná, počítám od Horního náměstí.</span>
+              )}
+            </div>
+          </>
+        )}
       </section>
 
       {/* network map */}
@@ -134,7 +248,11 @@ export function Explorer({ pins }: { pins: RestaurantPin[] }) {
         aria-label="Mapa podniků"
         className="relative h-[46dvh] [grid-area:map] md:self-start md:sticky md:top-14 md:h-[calc(100dvh-3.5rem)]"
       >
-        <MapView pins={onlyMenu ? pins.filter((p) => p.has_menu_today) : pins} selected={selected} onSelect={setSelected} />
+        <MapView
+          pins={pins.filter((p) => (!onlyMenu || p.has_menu_today) && (!matchIds || matchIds.has(p.id)))}
+          selected={selected}
+          onSelect={setSelected}
+        />
         {sel && (
           <div className="absolute inset-x-3 bottom-3 md:right-auto md:w-[22rem] bg-sheet shadow-[0_2px_4px_rgb(0_0_0/0.2),0_10px_30px_rgb(0_0_0/0.18)]">
             <Link href={`/restaurace/${sel.slug}`} className="flex items-center gap-3 p-3 hover:bg-frame">
@@ -155,15 +273,15 @@ export function Explorer({ pins }: { pins: RestaurantPin[] }) {
       <section aria-labelledby="list-title" className="bg-sheet [grid-area:list]">
         <div className="sticky top-14 z-10 border-b-2 border-ink bg-sheet px-4 pt-4 pb-3">
           <h2 id="list-title" className="font-sign text-2xl font-bold leading-none">
-            {onlyMenu ? "Podniky s menu" : "Všechny podniky"}{" "}
+            {matchIds ? "Podle tvé chuti" : onlyMenu ? "Podniky s menu" : "Všechny podniky"}{" "}
             <span className="font-semibold text-ink-3 tnum">{visible.length}</span>
           </h2>
-          <div className="mt-3 flex gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Hledat podnik"
-              className="min-w-0 flex-1 border border-ink/40 bg-sheet px-3 py-2 text-[0.95rem] outline-none placeholder:text-ink-3 focus:border-ink"
+              className="min-w-[10rem] flex-1 border border-ink/40 bg-sheet px-3 py-2 text-[0.95rem] outline-none placeholder:text-ink-3 focus:border-ink"
               aria-label="Hledat podnik"
             />
             <button
@@ -176,6 +294,18 @@ export function Explorer({ pins }: { pins: RestaurantPin[] }) {
             >
               Jen s menu
             </button>
+            {tasteOn && (
+              <button
+                type="button"
+                onClick={() => setByTaste((v) => !v)}
+                aria-pressed={byTaste}
+                className={`shrink-0 border px-3 py-2 text-[0.95rem] font-semibold ${
+                  byTaste ? "border-ink bg-ink text-led" : "border-ink/40 bg-sheet text-ink hover:border-ink"
+                }`}
+              >
+                Podle chuti
+              </button>
+            )}
           </div>
         </div>
         <ul className="rows">

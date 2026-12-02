@@ -1,9 +1,9 @@
 import { Explorer } from "@/components/Explorer";
 import { SITE_NAME, SITE_URL } from "@/lib/config";
-import { getPins } from "@/lib/data";
+import { getPins, getTodayDishes } from "@/lib/data";
 
 export default async function Home() {
-  const pins = await getPins();
+  const [pins, dishes] = await Promise.all([getPins(), getTodayDishes()]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -17,7 +17,7 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <Explorer pins={pins} />
+      <Explorer pins={pins} dishes={dishes} />
     </>
   );
 }
