@@ -71,6 +71,24 @@ function originGeoJSON(origin: [number, number] | null | undefined): GeoJSON.Fea
     : EMPTY;
 }
 
+type Overlay = { isochrones?: Isochrones | null; reach?: Reach | null; origin?: [number, number] | null };
+
+/** Show the chosen reach ring and the origin dot, and frame the ring. */
+function applyOverlay(m: MLMap, { isochrones, reach, origin }: Overlay) {
+  (m.getSource("iso") as GeoJSONSource).setData(isochrones ?? EMPTY);
+  (m.getSource("origin") as GeoJSONSource).setData(originGeoJSON(isochrones ? origin : null));
+  const f = ["==", ["get", "min"], reach ?? -1] as maplibregl.ExpressionSpecification;
+  m.setFilter("iso-fill", f);
+  m.setFilter("iso-line", f);
+  const ring = isochrones?.features.find((x) => x.properties.min === reach);
+  if (ring) {
+    const b = new maplibregl.LngLatBounds();
+    const polys = ring.geometry.type === "Polygon" ? [ring.geometry.coordinates] : ring.geometry.coordinates;
+    polys.forEach((poly) => poly[0].forEach((c) => b.extend(c as [number, number])));
+    m.fitBounds(b, { padding: 32, maxZoom: 16, duration: 600 });
+  }
+}
+
 export default function MapView({ pins, selected, onSelect, focus, className, isochrones, reach, origin }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MLMap | null>(null);
@@ -125,6 +143,7 @@ export default function MapView({ pins, selected, onSelect, focus, className, is
         source: "origin",
         paint: { "circle-radius": 6, "circle-color": "#ffb21a", "circle-stroke-color": "#141518", "circle-stroke-width": 2.5 },
       });
+      applyOverlay(m, overlay.current);
       m.addSource("pins", { type: "geojson", data: toGeoJSON(pinsRef.current) });
       // square stops: red ring = menu today, grey = no menu, amber frame = selected
       m.addImage("stop-menu", stopSquare(22, "#141518", "#d42a1f", 4), { pixelRatio: 2 });
@@ -195,19 +214,7 @@ export default function MapView({ pins, selected, onSelect, focus, className, is
 
   useEffect(() => {
     const m = map.current;
-    if (!m?.getSource("iso")) return; // load handler picks it up from the ref
-    (m.getSource("iso") as GeoJSONSource).setData(isochrones ?? EMPTY);
-    (m.getSource("origin") as GeoJSONSource).setData(originGeoJSON(isochrones ? origin : null));
-    const f = ["==", ["get", "min"], reach ?? -1] as maplibregl.ExpressionSpecification;
-    m.setFilter("iso-fill", f);
-    m.setFilter("iso-line", f);
-    const ring = isochrones?.features.find((x) => x.properties.min === reach);
-    if (ring) {
-      const b = new maplibregl.LngLatBounds();
-      const coords = ring.geometry.type === "Polygon" ? [ring.geometry.coordinates] : ring.geometry.coordinates;
-      coords.forEach((poly) => poly[0].forEach((c) => b.extend(c as [number, number])));
-      m.fitBounds(b, { padding: 32, maxZoom: 16, duration: 600 });
-    }
+    if (m?.getSource("iso")) applyOverlay(m, { isochrones, reach, origin }); // else the load handler does it
   }, [isochrones, reach, origin]);
 
   useEffect(() => {
