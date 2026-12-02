@@ -1496,8 +1496,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 7863,
-  "slug": "burger-and-beer-brothers"
+  "slug": "burger-and-beer-brothers",
+  "menicka_id": null
  },
  {
   "osm_id": "n12755166101",
@@ -2246,8 +2246,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 7050,
-  "slug": "fontana"
+  "slug": "fontana",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970696456",
@@ -4076,8 +4076,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "pashupati",
-  "menicka_id": null
+  "menicka_id": 9691,
+  "slug": "pashupati"
  },
  {
   "osm_id": "n4355140598",
@@ -5231,8 +5231,8 @@
   "website": null,
   "phone": "+420 778 958 349",
   "vegetarian": null,
-  "menicka_id": 8699,
-  "slug": "radegastovna-u-fleka"
+  "slug": "radegastovna-u-fleka",
+  "menicka_id": null
  },
  {
   "osm_id": "n900965341",
@@ -5863,21 +5863,6 @@
   "vegetarian": null,
   "menicka_id": 9433,
   "slug": "city-inn-hotel-olomouc"
- },
- {
-  "osm_id": null,
-  "name": "Bombay Express",
-  "amenity": "restaurant",
-  "lat": 49.5865306,
-  "lon": 17.2587695,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 9575,
-  "slug": "bombay-express-2"
  },
  {
   "osm_id": null,
