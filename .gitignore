@@ -50,3 +50,6 @@ __pycache__/
 /.codex/
 /.impeccable/*
 !/.impeccable/design.json
+
+# built report (docs/build.sh)
+/docs/out/

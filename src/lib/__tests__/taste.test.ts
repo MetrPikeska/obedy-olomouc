@@ -8,7 +8,7 @@ describe("classify", () => {
   it("recognises meat, chicken and fish", () => {
     expect(kinds("Vepřový řízek, bramborový salát")).toContain("maso");
     expect(kinds("Kuřecí prsa na grilu")).toContain("kure");
-    expect(kinds("Pečený losos, šťouchané brambory")).toContain("ryba");
+    expect(kinds("Pečený losos, šťouchané brambory")).toEqual(["ryba"]); // "pečený" is not "pečeně"
   });
 
   it("marks a main as meatless only on positive evidence", () => {
