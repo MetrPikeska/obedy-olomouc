@@ -8,6 +8,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { HAS_SUPABASE, SUPABASE_ANON_KEY, SUPABASE_URL, pragueToday } from "./config";
 import { slugify } from "./slug";
+import { MIN_MAIN_PRICE } from "./taste";
 import type { Dish, MenuItem, Restaurant, RestaurantPin, Review, Score, TodayDish } from "./types";
 
 /*
@@ -124,8 +125,11 @@ export async function getPins(): Promise<RestaurantPin[]> {
   });
 }
 
+/** Cheapest lunch: mains under MIN_MAIN_PRICE are side salads, drinks or add-ons. */
 function minPrice(menu?: MenuItem[]): number | null {
-  const prices = (menu ?? []).filter((m) => m.category === "main" && m.price).map((m) => m.price!);
+  const prices = (menu ?? [])
+    .filter((m) => m.category === "main" && m.price && m.price >= MIN_MAIN_PRICE)
+    .map((m) => m.price!);
   return prices.length ? Math.min(...prices) : null;
 }
 
