@@ -215,9 +215,12 @@ async function RestaurantDetail({ params }: { params: Promise<{ slug: string }> 
               ))}
           </div>
         )}
-        <p className="border-t border-rule px-5 py-2.5 text-xs text-ink-3">
-          Zdroj menu: menicka.cz. Ceny a nabídku ověř u podniku.
-        </p>
+        {menu.items.length > 0 && (
+          <p className="border-t border-rule px-5 py-2.5 text-xs text-ink-3">
+            Zdroj menu: {menu.source === "ocr" ? "fotka tabule od návštěvníka, přečtená automaticky" : "menicka.cz"}. Ceny a
+            nabídku ověř u podniku.
+          </p>
+        )}
       </section>
 
       <section className="mt-12">
