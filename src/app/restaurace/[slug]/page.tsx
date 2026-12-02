@@ -11,8 +11,10 @@ import { getRestaurant, getRestaurantReviews, getRestaurantScore, getRestaurantS
 
 export async function generateStaticParams() {
   const slugs = await getRestaurantSlugs();
-  // prerender places with a menu or reviews, the rest render on first visit
-  return slugs.filter((s) => s.has_menu).map((s) => ({ slug: s.slug }));
+  // prerender places with a menu, the rest render on first visit. Cache Components needs at
+  // least one param, so on days without any menu (weekends, holidays) prerender one place.
+  const withMenu = slugs.filter((s) => s.has_menu);
+  return (withMenu.length ? withMenu : slugs.slice(0, 1)).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/restaurace/[slug]">): Promise<Metadata> {
