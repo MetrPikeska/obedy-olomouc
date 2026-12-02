@@ -7,6 +7,7 @@ import type { GeoJSONSource, Map as MLMap, MapLayerMouseEvent } from "maplibre-g
 import { useEffect, useRef } from "react";
 
 import { OLOMOUC_CENTER } from "@/lib/config";
+import type { Isochrones, Reach } from "@/lib/isochrone";
 import type { RestaurantPin } from "@/lib/types";
 
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
@@ -56,15 +57,34 @@ type Props = {
   /** single-restaurant mini map */
   focus?: { lon: number; lat: number };
   className?: string;
+  /** walking isochrones around `origin`; only the `reach` ring is drawn */
+  isochrones?: Isochrones | null;
+  reach?: Reach | null;
+  origin?: [number, number] | null;
 };
 
-export default function MapView({ pins, selected, onSelect, focus, className }: Props) {
+const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+
+function originGeoJSON(origin: [number, number] | null | undefined): GeoJSON.FeatureCollection {
+  return origin
+    ? { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: origin }, properties: {} }] }
+    : EMPTY;
+}
+
+export default function MapView({ pins, selected, onSelect, focus, className, isochrones, reach, origin }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MLMap | null>(null);
   const onSelectRef = useRef(onSelect);
   useEffect(() => {
     onSelectRef.current = onSelect;
   }, [onSelect]);
+  // latest reach overlay, read by the load handler when props arrive before the style
+  const overlay = useRef({ isochrones, reach, origin });
+  const pinsRef = useRef(pins);
+  useEffect(() => {
+    overlay.current = { isochrones, reach, origin };
+    pinsRef.current = pins;
+  }, [isochrones, reach, origin, pins]);
 
   useEffect(() => {
     if (!box.current) return;
@@ -86,7 +106,26 @@ export default function MapView({ pins, selected, onSelect, focus, className }: 
     }
 
     m.on("load", () => {
-      m.addSource("pins", { type: "geojson", data: toGeoJSON(pins) });
+      // walking reach under the stops: amber like the board, dashed edge like a fare zone
+      const o = overlay.current;
+      m.addSource("iso", { type: "geojson", data: o.isochrones ?? EMPTY });
+      m.addSource("origin", { type: "geojson", data: originGeoJSON(o.isochrones ? o.origin : null) });
+      const reachFilter = ["==", ["get", "min"], o.reach ?? -1] as maplibregl.ExpressionSpecification;
+      m.addLayer({ id: "iso-fill", type: "fill", source: "iso", filter: reachFilter, paint: { "fill-color": "#ffb21a", "fill-opacity": 0.16 } });
+      m.addLayer({
+        id: "iso-line",
+        type: "line",
+        source: "iso",
+        filter: reachFilter,
+        paint: { "line-color": "#141518", "line-width": 1.5, "line-dasharray": [3, 2] },
+      });
+      m.addLayer({
+        id: "origin",
+        type: "circle",
+        source: "origin",
+        paint: { "circle-radius": 6, "circle-color": "#ffb21a", "circle-stroke-color": "#141518", "circle-stroke-width": 2.5 },
+      });
+      m.addSource("pins", { type: "geojson", data: toGeoJSON(pinsRef.current) });
       // square stops: red ring = menu today, grey = no menu, amber frame = selected
       m.addImage("stop-menu", stopSquare(22, "#141518", "#d42a1f", 4), { pixelRatio: 2 });
       m.addImage("stop-other", stopSquare(12, "#7b818a", "#ffffff", 1.5), { pixelRatio: 2 });
@@ -116,7 +155,7 @@ export default function MapView({ pins, selected, onSelect, focus, className }: 
           "icon-image": "stop-menu",
           "icon-size": size(0.55, 1),
           "icon-allow-overlap": true,
-                  },
+        },
       });
       m.addLayer({
         id: "pins-label",
@@ -153,6 +192,23 @@ export default function MapView({ pins, selected, onSelect, focus, className }: 
     const src = map.current?.getSource("pins") as GeoJSONSource | undefined;
     src?.setData(toGeoJSON(pins));
   }, [pins]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!m?.getSource("iso")) return; // load handler picks it up from the ref
+    (m.getSource("iso") as GeoJSONSource).setData(isochrones ?? EMPTY);
+    (m.getSource("origin") as GeoJSONSource).setData(originGeoJSON(isochrones ? origin : null));
+    const f = ["==", ["get", "min"], reach ?? -1] as maplibregl.ExpressionSpecification;
+    m.setFilter("iso-fill", f);
+    m.setFilter("iso-line", f);
+    const ring = isochrones?.features.find((x) => x.properties.min === reach);
+    if (ring) {
+      const b = new maplibregl.LngLatBounds();
+      const coords = ring.geometry.type === "Polygon" ? [ring.geometry.coordinates] : ring.geometry.coordinates;
+      coords.forEach((poly) => poly[0].forEach((c) => b.extend(c as [number, number])));
+      m.fitBounds(b, { padding: 32, maxZoom: 16, duration: 600 });
+    }
+  }, [isochrones, reach, origin]);
 
   useEffect(() => {
     const m = map.current;

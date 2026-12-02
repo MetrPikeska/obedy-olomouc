@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { AMENITY_LABEL, OLOMOUC_CENTER, pragueToday } from "@/lib/config";
+import { pointInGeometry, REACH_MINUTES, type Isochrones, type Reach } from "@/lib/isochrone";
 import { slugify } from "@/lib/slug";
 import { classify, MIN_MAIN_PRICE, prefsSummary, type TastePrefs } from "@/lib/taste";
 import { saveTastePrefs, useTastePrefs } from "@/lib/taste-store";
@@ -74,6 +75,9 @@ export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: Toda
   const prefs = useTastePrefs();
   const [editing, setEditing] = useState(false);
   const [byTaste, setByTaste] = useState(true);
+  const [reach, setReach] = useState<Reach | null>(null);
+  const [iso, setIso] = useState<{ key: string; data: Isochrones } | null>(null);
+  const [isoState, setIsoState] = useState<"idle" | "busy" | "error">("idle");
   const today = useSyncExternalStore(subscribeClock, pragueToday, () => "");
   // undefined = not hydrated yet: keep the plain board, no flash of the quiz on the server render
   const quiz = prefs !== undefined && (editing || !prefs || prefs.day !== today);
@@ -115,6 +119,40 @@ export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: Toda
       );
   }, [withWalk, onlyMenu, matchIds, q]);
 
+  // places inside the chosen walking isochrone, null = no reach filter
+  const isoFor = (o: Origin) => o.at.join(",");
+  const reachRing =
+    reach && iso && iso.key === isoFor(origin) ? iso.data.features.find((f) => f.properties.min === reach) : undefined;
+  const reachIds = useMemo(
+    () =>
+      reachRing ? new Set(withWalk.filter((p) => pointInGeometry([p.lon, p.lat], reachRing.geometry)).map((p) => p.id)) : null,
+    [reachRing, withWalk],
+  );
+  const shown = useMemo(
+    () => (reachIds ? visible.filter((p) => reachIds.has(p.id)) : visible),
+    [visible, reachIds],
+  );
+
+  async function loadIso(o: Origin) {
+    const key = isoFor(o);
+    if (iso?.key === key) return;
+    setIsoState("busy");
+    try {
+      const res = await fetch(`/api/isochrone?lon=${o.at[0].toFixed(5)}&lat=${o.at[1].toFixed(5)}`);
+      if (!res.ok) throw new Error(String(res.status));
+      setIso({ key, data: (await res.json()) as Isochrones });
+      setIsoState("idle");
+    } catch {
+      setIsoState("error");
+    }
+  }
+
+  function pickReach(m: Reach) {
+    const next = reach === m ? null : m;
+    setReach(next);
+    if (next) void loadIso(origin);
+  }
+
   const nMenu = pins.filter((p) => p.has_menu_today).length;
   const sel = selected ? withWalk.find((x) => x.slug === selected) : undefined;
 
@@ -129,8 +167,10 @@ export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: Toda
     setLocating("busy");
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setOrigin({ at: [pos.coords.longitude, pos.coords.latitude], label: "od tebe" });
+        const o: Origin = { at: [pos.coords.longitude, pos.coords.latitude], label: "od tebe" };
+        setOrigin(o);
         setLocating("idle");
+        if (reach) void loadIso(o);
       },
       () => setLocating("denied"),
       { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
@@ -239,6 +279,35 @@ export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: Toda
                 <span className="text-xs text-[#c9cdd3]">Poloha nedostupná, počítám od Horního náměstí.</span>
               )}
             </div>
+            <div className="flex flex-wrap items-center gap-2 border-t border-[#2c2f33] px-4 py-3" role="group" aria-label="Kam dojdu pěšky">
+              <span className="text-sm font-semibold text-[#c9cdd3]">Kam dojdu za</span>
+              {REACH_MINUTES.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => pickReach(m)}
+                  aria-pressed={reach === m}
+                  className={`led min-w-[3.4rem] border px-2 py-1.5 text-[1rem] ${
+                    reach === m ? "border-led bg-led !text-ink [text-shadow:none]" : "border-[#3a3d42] text-led-text hover:border-led"
+                  }`}
+                >
+                  {m} min
+                </button>
+              ))}
+              {reach && (
+                <span className="text-xs text-[#c9cdd3]" aria-live="polite">
+                  {isoState === "busy"
+                    ? "Počítám dosah…"
+                    : isoState === "error"
+                      ? "Dosah se nepodařilo spočítat."
+                      : reachRing
+                        ? `${reachIds?.size ?? 0} podniků ${origin.label}${
+                            reachRing.properties.source === "approx" ? ", odhad vzdušnou čarou" : " po ulicích"
+                          }`
+                        : ""}
+                </span>
+              )}
+            </div>
           </>
         )}
       </section>
@@ -249,9 +318,15 @@ export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: Toda
         className="relative h-[46dvh] [grid-area:map] md:self-start md:sticky md:top-14 md:h-[calc(100dvh-3.5rem)]"
       >
         <MapView
-          pins={pins.filter((p) => (!onlyMenu || p.has_menu_today) && (!matchIds || matchIds.has(p.id)))}
+          pins={pins.filter(
+            (p) =>
+              (!onlyMenu || p.has_menu_today) && (!matchIds || matchIds.has(p.id)) && (!reachIds || reachIds.has(p.id)),
+          )}
           selected={selected}
           onSelect={setSelected}
+          isochrones={reach && iso?.key === isoFor(origin) ? iso.data : null}
+          reach={reach}
+          origin={origin.at}
         />
         {sel && (
           <div className="absolute inset-x-3 bottom-3 md:right-auto md:w-[22rem] bg-sheet shadow-[0_2px_4px_rgb(0_0_0/0.2),0_10px_30px_rgb(0_0_0/0.18)]">
@@ -274,7 +349,7 @@ export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: Toda
         <div className="sticky top-14 z-10 border-b-2 border-ink bg-sheet px-4 pt-4 pb-3">
           <h2 id="list-title" className="font-sign text-2xl font-bold leading-none">
             {matchIds ? "Podle tvé chuti" : onlyMenu ? "Podniky s menu" : "Všechny podniky"}{" "}
-            <span className="font-semibold text-ink-3 tnum">{visible.length}</span>
+            <span className="font-semibold text-ink-3 tnum">{shown.length}</span>
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             <input
@@ -309,7 +384,7 @@ export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: Toda
           </div>
         </div>
         <ul className="rows">
-          {visible.map((p) => (
+          {shown.map((p) => (
             <li key={p.id}>
               <Link
                 href={`/restaurace/${p.slug}`}
@@ -343,7 +418,7 @@ export function Explorer({ pins, dishes }: { pins: RestaurantPin[]; dishes: Toda
               </Link>
             </li>
           ))}
-          {visible.length === 0 && (
+          {shown.length === 0 && (
             <li className="px-4 py-6 text-ink-2">
               Nic nenalezeno.{" "}
               {onlyMenu && (
