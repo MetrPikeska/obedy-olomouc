@@ -11,3 +11,11 @@ export async function reviewCreated(restaurantId: number, restaurantSlug: string
   updateTag(`restaurant:${restaurantSlug}`);
   updateTag("restaurants");
 }
+
+/** Expire today's menu caches after a confirmed photo menu. */
+export async function menuConfirmed(restaurantId: number, restaurantSlug: string) {
+  updateTag(`menu:${restaurantId}`);
+  updateTag(`restaurant:${restaurantSlug}`);
+  updateTag("menus");
+  updateTag("restaurants");
+}

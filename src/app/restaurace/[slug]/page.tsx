@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { MenuOcr } from "@/components/MenuOcr";
 import { MiniMap } from "@/components/MiniMap";
 import { ReviewList } from "@/components/ReviewList";
 import { Icon, Score } from "@/components/sign";
-import { AMENITY_LABEL, SITE_URL } from "@/lib/config";
+import { AMENITY_LABEL, HAS_SUPABASE, SITE_URL } from "@/lib/config";
 import { getRestaurant, getRestaurantReviews, getRestaurantScore, getRestaurantSlugs, getTodayMenu } from "@/lib/data";
 
 export async function generateStaticParams() {
@@ -152,12 +153,17 @@ async function RestaurantDetail({ params }: { params: Promise<{ slug: string }> 
       <section aria-labelledby="menu-title" className="mt-8 bg-sheet shadow-[0_1px_2px_rgb(0_0_0/0.12),0_6px_24px_rgb(0_0_0/0.06)]">
         <div className="board flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-3">
           <h2 id="menu-title" className="led text-2xl font-bold uppercase">Polední menu</h2>
-          <p className="led text-lg font-bold first-letter:uppercase">{dateLabel}</p>
+          <p className="led text-lg font-bold first-letter:uppercase">
+            {dateLabel}
+            {menu.source === "ocr" && <span className="ml-3 text-sm opacity-80">z fotky tabule</span>}
+          </p>
         </div>
         {menu.items.length === 0 ? (
-          <p className="px-5 py-6 text-ink-2">
-            Na dnešek menu nemáme. Jedl jsi tu? Brzy půjde menu vyfotit a nahrát.
-          </p>
+          HAS_SUPABASE ? (
+            <MenuOcr restaurant={{ id: r.id, slug: r.slug }} />
+          ) : (
+            <p className="px-5 py-6 text-ink-2">Na dnešek menu nemáme.</p>
+          )
         ) : (
           <div>
             {[

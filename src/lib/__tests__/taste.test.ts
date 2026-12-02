@@ -29,3 +29,15 @@ describe("classify", () => {
     expect(kinds("Káva a zákusek")).toEqual([]);
   });
 });
+
+describe("classify with tags", () => {
+  it("prefers Gemini tags over the name rules", () => {
+    expect(kinds2("Plněné papriky, knedlík", ["maso"])).toEqual(["maso"]);
+    expect(kinds2("Kulajda", ["vege"], "soup")).toEqual(["polevka", "vege"]);
+    expect(kinds2("Smažený sýr", ["nonsense"])).toEqual(["vege"]); // unknown tags: back to rules
+  });
+});
+
+function kinds2(name: string, tags: string[], category = "main") {
+  return [...classify(name, category, tags)].sort();
+}

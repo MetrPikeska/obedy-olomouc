@@ -33,6 +33,14 @@ jobs:
         run: |
           python scripts/push_supabase.py restaurants
           python scripts/push_supabase.py menus data/menus/$(date +%F).json
+      - name: Tag dishes (Gemini)
+        if: steps.scrape.outputs.skipped != 'true'
+        continue-on-error: true # untagged dishes fall back to name rules
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/tag_dishes.py
       - name: Commit menu snapshot
         if: steps.scrape.outputs.skipped != 'true'
         run: |

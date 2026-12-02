@@ -1,6 +1,6 @@
 /** Shared pieces of the stop-sign language: pictograms, the score plate, the walk estimate. */
 
-type IconName = "arrow-right" | "arrow-left" | "walk" | "camera" | "locate" | "board" | "external";
+type IconName = "arrow-right" | "arrow-left" | "walk" | "camera" | "locate" | "board" | "external" | "close";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   "arrow-right": <path d="M4 12h14M12 5l7 7-7 7" />,
@@ -26,6 +26,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
     </>
   ),
   board: <path d="M3 5h18v11H3zM8 20h8M12 16v4" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
 };
 
 export function Icon({ name, className = "size-5" }: { name: IconName; className?: string }) {

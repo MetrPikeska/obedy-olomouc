@@ -31,7 +31,7 @@ function matchDishes(dishes: TodayDish[], places: Map<number, RestaurantPin & { 
   for (const d of dishes) {
     const place = places.get(d.restaurant_id);
     if (!place) continue;
-    const kinds = classify(d.name, d.category);
+    const kinds = classify(d.name, d.category, d.tags);
     if (kinds.size === 0) continue;
     const wantSoup = p.kinds.includes("polevka");
     if (d.category === "soup" ? !wantSoup : p.kinds.length > 0 && !p.kinds.some((k) => kinds.has(k))) continue;

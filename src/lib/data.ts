@@ -150,7 +150,7 @@ export async function getRestaurant(slug: string): Promise<Restaurant | null> {
   return data;
 }
 
-export type MenuWithScores = { date: string; items: (MenuItem & Score)[] };
+export type MenuWithScores = { date: string; source: string | null; items: (MenuItem & Score)[] };
 
 export async function getTodayMenu(restaurantId: number): Promise<MenuWithScores> {
   "use cache";
@@ -160,12 +160,12 @@ export async function getTodayMenu(restaurantId: number): Promise<MenuWithScores
   if (!HAS_SUPABASE) {
     const s = await loadStatic();
     const items = (s.menus.get(restaurantId) ?? []).map((m) => ({ ...m, n_reviews: 0, avg_rating: null }));
-    return { date, items };
+    return { date, source: items.length ? "menicka" : null, items };
   }
   const sb = db();
   const { data, error } = await sb
     .from("today_menu_items")
-    .select("dish_id,slug,name,category,price,position")
+    .select("dish_id,slug,name,category,price,position,source")
     .eq("restaurant_id", restaurantId)
     .order("category", { ascending: false })
     .order("position");
@@ -177,6 +177,7 @@ export async function getTodayMenu(restaurantId: number): Promise<MenuWithScores
   const by = new Map((scores ?? []).map((s) => [s.dish_id as number, s]));
   return {
     date,
+    source: (data?.[0]?.source as string | undefined) ?? null,
     items: (data ?? []).map((d) => ({
       ...(d as MenuItem),
       n_reviews: by.get(d.dish_id)?.n_reviews ?? 0,
@@ -349,9 +350,10 @@ export async function getTodayDishes(): Promise<TodayDish[]> {
     );
   }
   const sb = db();
-  const { data, error } = await sb
-    .from("today_menu_items")
-    .select("dish_id,slug,name,category,price,restaurant_id");
+  const cols = "dish_id,slug,name,category,price,restaurant_id";
+  // tags exist only after migration 0002; without it fall back to names
+  let { data, error } = await sb.from("today_menu_items").select(`${cols},tags`);
+  if (error) ({ data, error } = await sb.from("today_menu_items").select(cols));
   if (error) throw error;
   const ids = (data ?? []).map((d) => d.dish_id);
   const { data: scores } = ids.length

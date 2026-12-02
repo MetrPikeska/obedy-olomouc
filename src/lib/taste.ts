@@ -43,11 +43,19 @@ export function norm(s: string) {
 /** Menu lines that are drinks or promos, not food. */
 const NOT_FOOD = /\b(akce|kava|napoj\w*|limonad\w*|podebrad\w*|caj)\b/;
 
-export function classify(name: string, category: string): Set<Kind> {
+const TAGGABLE = new Set<string>(["maso", "kure", "ryba", "vege", "testoviny", "asie", "burger", "sladke"]);
+
+/** Dish kinds: Gemini tags when the dish has them, keyword rules on the name otherwise. */
+export function classify(name: string, category: string, tags?: readonly string[] | null): Set<Kind> {
   const n = norm(name);
   const out = new Set<Kind>();
   if (NOT_FOOD.test(n)) return out;
   if (category === "soup") out.add("polevka");
+  const known = (tags ?? []).filter((t) => TAGGABLE.has(t)) as Kind[];
+  if (known.length) {
+    known.forEach((k) => out.add(k));
+    return out;
+  }
   for (const [k, re] of RULES) if (re.test(n)) out.add(k);
   if (category !== "soup" && !MEATLIKE.some((k) => out.has(k)) && VEGE.test(n)) out.add("vege");
   return out;
