@@ -60,6 +60,7 @@ Bez proměnných Supabase aplikace běží jen pro čtení nad `data/*.json` (ma
 - `src/app/hodnotit/[dishId]`: formulář hodnocení s fotkou (zmenšení na 1600 px WebP v prohlížeči)
 - `src/app/api/isochrone`: izochrony 5/10/15 min pěšky (openrouteservice, záložní kruh), `src/lib/isochrone.ts`
 - `src/app/api/ocr` + `src/components/MenuOcr.tsx`: menu z fotky tabule (Gemini), potvrzení přes RPC `confirm_menu_submission`
+- `src/app/mcp/route.ts` + `src/lib/agent.ts`: MCP server pro AI agenty (`find_lunch`, `list_restaurants_today`, `get_restaurant`), jen čtení, 60 dotazů za minutu na IP
 - `src/lib/taste.ts`, `src/components/TasteQuiz.tsx`: denní kvíz „Na co mám chuť?“, štítky jídel
 - `scripts/tag_dishes.py`: štítky pro jídla z menicka.cz (Gemini, v denním workflow)
 - `src/lib/data.ts`: čtení dat (Supabase nebo záložní JSON), cache po hodinách s tagy
@@ -69,6 +70,16 @@ Bez proměnných Supabase aplikace běží jen pro čtení nad `data/*.json` (ma
 - `docs/zprava.md`: semestrální zpráva, `docs/build.sh` z ní udělá DOCX a PDF do `docs/out/`
 
 Testy: `npm test` (Vitest).
+
+## MCP server pro AI agenty
+
+`https://obedy-olomouc.vercel.app/mcp` (Streamable HTTP, bez stavu, bez přihlášení). Agent se může zeptat třeba „kam na oběd do 10 minut od Horního náměstí pod 160 Kč, bez masa“. Server vrací stejná data jako web a nic nezapisuje.
+
+```bash
+claude mcp add --transport http obedy https://obedy-olomouc.vercel.app/mcp
+```
+
+Návod pro Claude, ChatGPT a Cursor je na stránce `/o-projektu#ai-agenti`. Lokálně stačí `npm run dev` a adresa `http://localhost:3000/mcp`, nástroje jde proklikat v `npx @modelcontextprotocol/inspector`.
 
 ## Další vývoj
 

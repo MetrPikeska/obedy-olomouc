@@ -57,6 +57,8 @@ export type RestaurantPin = Pick<Restaurant, "id" | "slug" | "name" | "amenity" 
 /** One dish on today's menu with its score, for matching on the home page. */
 export type TodayDish = Pick<MenuItem, "dish_id" | "slug" | "name" | "category" | "price"> & {
   restaurant_id: number;
+  /** "menicka" or "ocr" (photo of the board) */
+  source?: string | null;
   /** Gemini tags (migration 0002); null = guess from the name */
   tags?: string[] | null;
   n_reviews: number;

@@ -60,7 +60,7 @@ Data o podnicích jsou © přispěvatelé OpenStreetMap pod licencí ODbL a apli
 
 Aplikace má tři části:
 
-- **Next.js 16 na Vercelu** vykresluje stránky na serveru a ukládá je do cache (Cache Components). Cache se maže podle štítků, například `menus` nebo `restaurant:<slug>`. Detail podniku a jídla nese strukturovaná data schema.org (`Restaurant`, `Menu`, `MenuItem`) kvůli vyhledávačům. Dvě API routy drží klíče externích služeb jen na serveru: `/api/isochrone` a `/api/ocr`.
+- **Next.js 16 na Vercelu** vykresluje stránky na serveru a ukládá je do cache (Cache Components). Cache se maže podle štítků, například `menus` nebo `restaurant:<slug>`. Detail podniku a jídla nese strukturovaná data schema.org (`Restaurant`, `Menu`, `MenuItem`) kvůli vyhledávačům. Dvě API routy drží klíče externích služeb jen na serveru: `/api/isochrone` a `/api/ocr`. Třetí, `/mcp`, zpřístupňuje data AI agentům (kapitola MCP server).
 - **Supabase** poskytuje Postgres s PostGIS, anonymní přihlášení a úložiště fotek. Prohlížeč s databází mluví přímo přes anon klíč. Co smí, určují pravidla RLS v databázi, ne kód aplikace.
 - **GitHub Actions** jednou za pracovní den v 10:15 SEČ stáhne menu, spáruje ho s OSM, nahraje do Supabase, nechá Gemini označit jídla štítky a snímek menu commitne do `data/menus/`.
 
@@ -181,20 +181,34 @@ Na všech 255 hlavních jídlech z 9. 11. jsme štítky od Gemini porovnali s pr
 
 Gemini chybovalo u kombinovaných jídel. Salát s kuřecím masem dostal kromě kuřete i „bez masa“, smažený uzený sýr maso i „bez masa“. Srovnání odhalilo i chybu v pravidlech: kořen „pecen“ (pečeně) po odstranění diakritiky chytal i „pečené“, takže pečená treska vycházela jako maso. Pravidlo jsme odstranili.
 
+# MCP server pro AI agenty
+
+Menu z aplikace jde číst i přes AI asistenta. Na adrese `https://obedy-olomouc.vercel.app/mcp` běží server podle Model Context Protocolu, který si uživatel přidá do Clauda, ChatGPT nebo Cursoru jako konektor. Pak se ptá běžnou češtinou a agent si sám zavolá potřebný nástroj.
+
+Server nabízí tři nástroje:
+
+- `find_lunch`: jídla z dnešních menu podle polohy, minut chůze, nejvyšší ceny a druhu jídla (stejné štítky jako v kvízu). Pro 5, 10 a 15 minut použije izochronu z openrouteservice, pro jiné hodnoty nebo bez ní odhad vzdušnou čarou.
+- `list_restaurants_today`: podniky s dnešním menu, nejlevnější hlavní jídlo a hodnocení, od nejbližšího.
+- `get_restaurant`: detail podniku, celé dnešní menu a pět posledních recenzí.
+
+Každá odpověď nese datum menu, aby agent nevydával včerejší menu za dnešní, a odkaz na stránku podniku na webu. Server je veřejný a jen pro čtení. Data bere přes stejné funkce jako web (`src/lib/data.ts`, anon klíč a RLS), takže nevidí nic, co by neukázala aplikace. Hodnotit přes něj nejde. Jedna IP adresa smí poslat 60 dotazů za minutu a výsledků je nejvýš 50. Logika filtrů je v čistých funkcích `src/lib/agent.ts` s vlastními testy, route `src/app/mcp/route.ts` používá knihovnu `mcp-handler` 2.5 (MCP SDK v2, bezstavový Streamable HTTP).
+
+Ověřili jsme ho 3. 12. 2026 s Claude Code. Na dotaz „Kam dnes na oběd do 10 minut pěšky od Horního náměstí, pod 160 Kč, něco bez masa?“ agent zavolal `find_lunch` a vrátil smažené žampiony v Captain Morgan za 150 Kč (4 min) a zeleninové kari v Plánu B za 160 Kč (5 min), oba s odkazem. Sám upozornil, že třetí shoda je dezert, ne oběd.
+
 # Ověření a testy
 
-- 15 jednotkových testů (Vitest): klasifikace jídel, test bodu v polygonu včetně děr a multipolygonů, poloměr kruhové izochrony, přichytávání polohy na mřížku, převod odpovědi openrouteservice a kontrola výstupu Gemini.
+- 23 jednotkových testů (Vitest): klasifikace jídel, filtry MCP serveru (cena, druh, docházka, polévky, limit), test bodu v polygonu včetně děr a multipolygonů, poloměr kruhové izochrony, přichytávání polohy na mřížku, převod odpovědi openrouteservice a kontrola výstupu Gemini.
 - Migrace jsme spustili na lokálním PostgreSQL 18 se zjednodušenou náhradou schémat `auth` a `storage` ze Supabase. Pod rolí `authenticated` jsme ověřili, že nejde nahrát fotku do cizí složky, potvrdit cizí menu ani menu potvrdit dvakrát. Ověřili jsme také limit 10 fotek denně, zahození neznámých štítků a nesmyslných cen a to, že `set_dish_tags` smí volat jen service role.
 - TypeScript (`tsc --noEmit`) a ESLint bez chyb, produkční build prochází.
 - Rozhraní jsme procházeli v prohlížeči na šířce telefonu (390 px) i počítače (1440 px).
 
 # Omezení
 
-- **Menu na produkci:** denní stahování menu zatím na GitHubu neběží. Workflow čeká na nahrání do repozitáře a do té doby produkční aplikace ukazuje 0 podniků s menu.
+- **Plánované stahování:** GitHub plánovaný běh workflow 3. 12. vynechal, menu jsme stáhli ručním spuštěním. Plánované běhy GitHub nezaručuje na minutu přesně a občas je přeskočí.
 - **Izochrony:** openrouteservice na nové adrese odmítá náš klíč, v produkci proto běží kruhový odhad (kapitola Izochrona).
-- **OCR:** čtení fotek jsme ověřili jen na vygenerovaných obrázcích. Celý tok přes produkční databázi otestujeme po spuštění migrace `0002`.
+- **OCR:** čtení fotek jsme ověřili jen na vygenerovaných obrázcích. Migrace `0002` v produkci běží, celý tok z telefonu zatím čeká na test.
 - **Odhad chůze:** minuty pěšky v seznamu vycházejí ze vzdušné vzdálenosti. Řeku, železnici a nadchody nezná, u podniků za tratí nebo za Moravou proto čas podhodnotí.
-- **Svolení provozovatele:** menu z menicka.cz používáme pro školní projekt. Pro veřejný provoz potřebujeme svolení provozovatele nebo menu jen z fotek od uživatelů.
+- **Svolení provozovatele:** menu z menicka.cz používáme pro školní projekt. Pro veřejný provoz potřebujeme svolení provozovatele nebo menu jen z fotek od uživatelů. Platí to i pro MCP server, který menu zpřístupňuje strojově.
 
 # Další vývoj
 

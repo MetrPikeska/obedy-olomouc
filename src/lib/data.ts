@@ -348,13 +348,14 @@ export async function getTodayDishes(): Promise<TodayDish[]> {
         category: m.category,
         price: m.price,
         restaurant_id: rid,
+        source: "menicka",
         n_reviews: 0,
         avg_rating: null,
       })),
     );
   }
   const sb = db();
-  const cols = "dish_id,slug,name,category,price,restaurant_id";
+  const cols = "dish_id,slug,name,category,price,restaurant_id,source";
   // tags exist only after migration 0002; without it fall back to names
   let { data, error } = await sb.from("today_menu_items").select(`${cols},tags`);
   if (error) ({ data, error } = await sb.from("today_menu_items").select(cols));

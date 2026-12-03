@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { distanceM } from "../../components/sign";
-import { approxIsochrone, fromOrs, inOlomouc, pointInGeometry, snapOrigin } from "../isochrone";
+import { approxIsochrone, distanceM, fromOrs, inOlomouc, pointInGeometry, snapOrigin } from "../isochrone";
 
 const HORNI: [number, number] = [17.2509, 49.5938];
 
