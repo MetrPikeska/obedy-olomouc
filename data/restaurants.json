@@ -4961,8 +4961,8 @@
   "website": "http://www.umorice.cz",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5299,
-  "slug": "u-morice"
+  "slug": "u-morice",
+  "menicka_id": null
  },
  {
   "osm_id": "n7218562126",
@@ -5006,8 +5006,8 @@
   "website": null,
   "phone": null,
   "vegetarian": "yes",
-  "menicka_id": 8239,
-  "slug": "zdravicko"
+  "slug": "zdravicko",
+  "menicka_id": null
  },
  {
   "osm_id": "n7727081985",
@@ -5261,8 +5261,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5294,
-  "slug": "captain-morgan"
+  "slug": "captain-morgan",
+  "menicka_id": null
  },
  {
   "osm_id": "n902681389",
@@ -5818,21 +5818,6 @@
   "vegetarian": null,
   "menicka_id": 6146,
   "slug": "bistro-rozmaryny"
- },
- {
-  "osm_id": null,
-  "name": "U BERŇÁKU",
-  "amenity": "restaurant",
-  "lat": 49.601637,
-  "lon": 17.252357,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 6606,
-  "slug": "u-bernaku"
  },
  {
   "osm_id": null,
