@@ -4961,8 +4961,8 @@
   "website": "http://www.umorice.cz",
   "phone": null,
   "vegetarian": null,
-  "slug": "u-morice",
-  "menicka_id": null
+  "menicka_id": 5299,
+  "slug": "u-morice"
  },
  {
   "osm_id": "n7218562126",
@@ -5261,8 +5261,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "captain-morgan",
-  "menicka_id": null
+  "menicka_id": 5294,
+  "slug": "captain-morgan"
  },
  {
   "osm_id": "n902681389",
@@ -5821,6 +5821,21 @@
  },
  {
   "osm_id": null,
+  "name": "U BERŇÁKU",
+  "amenity": "restaurant",
+  "lat": 49.601637,
+  "lon": 17.252357,
+  "address": null,
+  "cuisine": null,
+  "opening_hours": null,
+  "website": null,
+  "phone": null,
+  "vegetarian": null,
+  "menicka_id": 6606,
+  "slug": "u-bernaku"
+ },
+ {
+  "osm_id": null,
   "name": "Plán B",
   "amenity": "restaurant",
   "lat": 49.5912672,
@@ -5848,6 +5863,21 @@
   "vegetarian": null,
   "menicka_id": 9433,
   "slug": "city-inn-hotel-olomouc"
+ },
+ {
+  "osm_id": null,
+  "name": "Bombay Express",
+  "amenity": "restaurant",
+  "lat": 49.5865306,
+  "lon": 17.2587695,
+  "address": null,
+  "cuisine": null,
+  "opening_hours": null,
+  "website": null,
+  "phone": null,
+  "vegetarian": null,
+  "menicka_id": 9575,
+  "slug": "bombay-express-2"
  },
  {
   "osm_id": null,
