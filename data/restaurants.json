@@ -1496,8 +1496,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "burger-and-beer-brothers",
-  "menicka_id": null
+  "menicka_id": 7863,
+  "slug": "burger-and-beer-brothers"
  },
  {
   "osm_id": "n12755166101",
@@ -4076,8 +4076,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 9691,
-  "slug": "pashupati"
+  "slug": "pashupati",
+  "menicka_id": null
  },
  {
   "osm_id": "n4355140598",
@@ -5006,8 +5006,8 @@
   "website": null,
   "phone": null,
   "vegetarian": "yes",
-  "slug": "zdravicko",
-  "menicka_id": null
+  "menicka_id": 8239,
+  "slug": "zdravicko"
  },
  {
   "osm_id": "n7727081985",
