@@ -2096,8 +2096,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "pracharna",
-  "menicka_id": null
+  "menicka_id": 142,
+  "slug": "pracharna"
  },
  {
   "osm_id": "n13970695601",
@@ -4076,8 +4076,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "pashupati",
-  "menicka_id": null
+  "menicka_id": 9691,
+  "slug": "pashupati"
  },
  {
   "osm_id": "n4355140598",
@@ -5848,21 +5848,6 @@
   "vegetarian": null,
   "menicka_id": 7049,
   "slug": "plan-b"
- },
- {
-  "osm_id": null,
-  "name": "City Inn Hotel Olomouc",
-  "amenity": "restaurant",
-  "lat": 49.572425,
-  "lon": 17.2329923,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 9433,
-  "slug": "city-inn-hotel-olomouc"
  },
  {
   "osm_id": null,
