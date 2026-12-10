@@ -2351,8 +2351,8 @@
   "website": "https://neobycejnebistro.choiceqr.com/menu",
   "phone": "+420 733 137 525",
   "vegetarian": "yes",
-  "menicka_id": 8849,
-  "slug": "neobycejne-bistro"
+  "slug": "neobycejne-bistro",
+  "menicka_id": null
  },
  {
   "osm_id": "n14087572843",
@@ -3191,8 +3191,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 6157,
-  "slug": "porto"
+  "slug": "porto",
+  "menicka_id": null
  },
  {
   "osm_id": "n26111199",
@@ -3356,8 +3356,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 6139,
-  "slug": "u-leguana"
+  "slug": "u-leguana",
+  "menicka_id": null
  },
  {
   "osm_id": "n2790360020",
@@ -4466,8 +4466,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5309,
-  "slug": "kikiriki"
+  "slug": "kikiriki",
+  "menicka_id": null
  },
  {
   "osm_id": "n5329663027",
@@ -4736,8 +4736,8 @@
   "website": "https://ryzipramen.cz/restaurace/u-zlate-koule/",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5472,
-  "slug": "u-zlate-koule"
+  "slug": "u-zlate-koule",
+  "menicka_id": null
  },
  {
   "osm_id": "n6512093721",
@@ -4961,8 +4961,8 @@
   "website": "http://www.umorice.cz",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5299,
-  "slug": "u-morice"
+  "slug": "u-morice",
+  "menicka_id": null
  },
  {
   "osm_id": "n7218562126",
@@ -5261,8 +5261,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5294,
-  "slug": "captain-morgan"
+  "slug": "captain-morgan",
+  "menicka_id": null
  },
  {
   "osm_id": "n902681389",
@@ -5336,8 +5336,8 @@
   "website": "https://ristorantepollo.cz",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5300,
-  "slug": "ristorante-pollo"
+  "slug": "ristorante-pollo",
+  "menicka_id": null
  },
  {
   "osm_id": "n9147881243",
@@ -5821,21 +5821,6 @@
  },
  {
   "osm_id": null,
-  "name": "U BERŇÁKU",
-  "amenity": "restaurant",
-  "lat": 49.601637,
-  "lon": 17.252357,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 6606,
-  "slug": "u-bernaku"
- },
- {
-  "osm_id": null,
   "name": "Plán B",
   "amenity": "restaurant",
   "lat": 49.5912672,
@@ -5848,6 +5833,21 @@
   "vegetarian": null,
   "menicka_id": 7049,
   "slug": "plan-b"
+ },
+ {
+  "osm_id": null,
+  "name": "City Inn Hotel Olomouc",
+  "amenity": "restaurant",
+  "lat": 49.572425,
+  "lon": 17.2329923,
+  "address": null,
+  "cuisine": null,
+  "opening_hours": null,
+  "website": null,
+  "phone": null,
+  "vegetarian": null,
+  "menicka_id": 9433,
+  "slug": "city-inn-hotel-olomouc"
  },
  {
   "osm_id": null,
