@@ -2096,8 +2096,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 142,
-  "slug": "pracharna"
+  "slug": "pracharna",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970695601",
@@ -4466,8 +4466,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "kikiriki",
-  "menicka_id": null
+  "menicka_id": 5309,
+  "slug": "kikiriki"
  },
  {
   "osm_id": "n5329663027",
@@ -5006,8 +5006,8 @@
   "website": null,
   "phone": null,
   "vegetarian": "yes",
-  "menicka_id": 8239,
-  "slug": "zdravicko"
+  "slug": "zdravicko",
+  "menicka_id": null
  },
  {
   "osm_id": "n7727081985",
