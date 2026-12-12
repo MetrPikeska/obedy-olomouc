@@ -26,8 +26,8 @@
   "website": "http://www.konvikt-olomouc.cz",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 7046,
-  "slug": "cafe-restaurant-konvikt"
+  "slug": "cafe-restaurant-konvikt",
+  "menicka_id": null
  },
  {
   "osm_id": "n1026642723",
@@ -266,8 +266,8 @@
   "website": "https://www.husa-olomouc.cz/",
   "phone": "585412700",
   "vegetarian": null,
-  "menicka_id": 5697,
-  "slug": "potrefena-husa-olomouc"
+  "slug": "potrefena-husa-olomouc",
+  "menicka_id": null
  },
  {
   "osm_id": "n10829523946",
@@ -1496,8 +1496,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 7863,
-  "slug": "burger-and-beer-brothers"
+  "slug": "burger-and-beer-brothers",
+  "menicka_id": null
  },
  {
   "osm_id": "n12755166101",
@@ -2096,8 +2096,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "pracharna",
-  "menicka_id": null
+  "menicka_id": 142,
+  "slug": "pracharna"
  },
  {
   "osm_id": "n13970695601",
@@ -2111,8 +2111,8 @@
   "website": "http://www.restauraceumacku.cz/",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5315,
-  "slug": "u-macku"
+  "slug": "u-macku",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970695732",
@@ -2186,8 +2186,8 @@
   "website": "https://www.restauraceumlyna.cz",
   "phone": "+420 606 022 032",
   "vegetarian": null,
-  "menicka_id": 5909,
-  "slug": "restaurace-u-mlyna"
+  "slug": "restaurace-u-mlyna",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970696410",
@@ -2261,8 +2261,8 @@
   "website": "restauraceurytire.com",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5312,
-  "slug": "u-rytire"
+  "slug": "u-rytire",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970696457",
@@ -2441,8 +2441,8 @@
   "website": "https://www.hostinec-moritz.cz/",
   "phone": "+420585205560",
   "vegetarian": null,
-  "menicka_id": 7045,
-  "slug": "hostinsky-pivovar-moritz-2"
+  "slug": "hostinsky-pivovar-moritz-2",
+  "menicka_id": null
  },
  {
   "osm_id": "n1419217771",
@@ -2621,8 +2621,8 @@
   "website": null,
   "phone": "+420 724 667 307",
   "vegetarian": null,
-  "menicka_id": 8776,
-  "slug": "sokolka"
+  "slug": "sokolka",
+  "menicka_id": null
  },
  {
   "osm_id": "n1905286033",
@@ -2711,8 +2711,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5290,
-  "slug": "m-d-original-1869"
+  "slug": "m-d-original-1869",
+  "menicka_id": null
  },
  {
   "osm_id": "n2054222501",
@@ -2726,8 +2726,8 @@
   "website": "http://www.michalskyvypad.cz/",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 6945,
-  "slug": "restaurace-michalsky-vypad"
+  "slug": "restaurace-michalsky-vypad",
+  "menicka_id": null
  },
  {
   "osm_id": "n2056681980",
@@ -2741,8 +2741,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5310,
-  "slug": "bounty-rock-cafe"
+  "slug": "bounty-rock-cafe",
+  "menicka_id": null
  },
  {
   "osm_id": "n2205115774",
@@ -2996,8 +2996,8 @@
   "website": "https://www.facebook.com/pivnice.queen.olomouc/",
   "phone": "+420 601 310 882",
   "vegetarian": null,
-  "menicka_id": 7070,
-  "slug": "queen"
+  "slug": "queen",
+  "menicka_id": null
  },
  {
   "osm_id": "n2398631882",
@@ -3911,8 +3911,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 6147,
-  "slug": "coffee-library-zbrojnice-bistro"
+  "slug": "coffee-library-zbrojnice-bistro",
+  "menicka_id": null
  },
  {
   "osm_id": "n3665965991",
@@ -4076,8 +4076,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 9691,
-  "slug": "pashupati"
+  "slug": "pashupati",
+  "menicka_id": null
  },
  {
   "osm_id": "n4355140598",
@@ -4421,8 +4421,8 @@
   "website": "https://www.lobster-restaurant.cz/",
   "phone": "+420 730 892 286",
   "vegetarian": null,
-  "menicka_id": 5301,
-  "slug": "lobster-family-restaurant"
+  "slug": "lobster-family-restaurant",
+  "menicka_id": null
  },
  {
   "osm_id": "n5329662825",
@@ -4466,8 +4466,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5309,
-  "slug": "kikiriki"
+  "slug": "kikiriki",
+  "menicka_id": null
  },
  {
   "osm_id": "n5329663027",
@@ -4736,8 +4736,8 @@
   "website": "https://ryzipramen.cz/restaurace/u-zlate-koule/",
   "phone": null,
   "vegetarian": null,
-  "slug": "u-zlate-koule",
-  "menicka_id": null
+  "menicka_id": 5472,
+  "slug": "u-zlate-koule"
  },
  {
   "osm_id": "n6512093721",
@@ -5021,8 +5021,8 @@
   "website": "https://www.cafenewone.cz",
   "phone": "+420731592200",
   "vegetarian": null,
-  "menicka_id": 6151,
-  "slug": "cafe-new-one"
+  "slug": "cafe-new-one",
+  "menicka_id": null
  },
  {
   "osm_id": "n773862036",
@@ -5171,8 +5171,8 @@
   "website": "https://www.opera-caffe.cz/",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5849,
-  "slug": "kavarna-opera"
+  "slug": "kavarna-opera",
+  "menicka_id": null
  },
  {
   "osm_id": "n900946388",
@@ -5261,8 +5261,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "captain-morgan",
-  "menicka_id": null
+  "menicka_id": 5294,
+  "slug": "captain-morgan"
  },
  {
   "osm_id": "n902681389",
@@ -5591,8 +5591,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 8636,
-  "slug": "restaurace-nutrend"
+  "slug": "restaurace-nutrend",
+  "menicka_id": null
  },
  {
   "osm_id": "n9997675122",
@@ -5761,96 +5761,6 @@
  },
  {
   "osm_id": null,
-  "name": "Hotel Senimo",
-  "amenity": "restaurant",
-  "lat": 49.5996667,
-  "lon": 17.27375,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 5551,
-  "slug": "hotel-senimo"
- },
- {
-  "osm_id": null,
-  "name": "Restaurant Pension Caruso",
-  "amenity": "restaurant",
-  "lat": 49.5745172,
-  "lon": 17.2581194,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 5927,
-  "slug": "restaurant-pension-caruso"
- },
- {
-  "osm_id": null,
-  "name": "Gastroflash",
-  "amenity": "restaurant",
-  "lat": 49.5892975,
-  "lon": 17.2335408,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 6129,
-  "slug": "gastroflash"
- },
- {
-  "osm_id": null,
-  "name": "Bistro Rozmarýny",
-  "amenity": "restaurant",
-  "lat": 49.5933456,
-  "lon": 17.2762986,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 6146,
-  "slug": "bistro-rozmaryny"
- },
- {
-  "osm_id": null,
-  "name": "Plán B",
-  "amenity": "restaurant",
-  "lat": 49.5912672,
-  "lon": 17.2501265,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 7049,
-  "slug": "plan-b"
- },
- {
-  "osm_id": null,
-  "name": "City Inn Hotel Olomouc",
-  "amenity": "restaurant",
-  "lat": 49.572425,
-  "lon": 17.2329923,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 9433,
-  "slug": "city-inn-hotel-olomouc"
- },
- {
-  "osm_id": null,
   "name": "Bombay Express",
   "amenity": "restaurant",
   "lat": 49.5865306,
@@ -5863,20 +5773,5 @@
   "vegetarian": null,
   "menicka_id": 9575,
   "slug": "bombay-express-2"
- },
- {
-  "osm_id": null,
-  "name": "La Padella Olomouc",
-  "amenity": "restaurant",
-  "lat": 49.5964889,
-  "lon": 17.2608641,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 10267,
-  "slug": "la-padella-olomouc"
  }
 ]
