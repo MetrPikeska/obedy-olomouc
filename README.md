@@ -1,6 +1,6 @@
 # Obědy Olomouc
 
-Semestrální projekt KGI/ACART (UP Olomouc, ZS 2026/27). Tým: Hrbáček, Koutník, Tobola, Lípová, Mikeska.
+Semestrální projekt KGI/ACART (UP Olomouc, ZS 2026/27). Tým: Mikeska, Hrbáček, Koutník, Tobola, Lípová. Repozitář: [github.com/MetrPikeska/obedy-olomouc](https://github.com/MetrPikeska/obedy-olomouc).
 
 Webová aplikace (PWA) s poledními menu olomouckých podniků na mapě. Uživatelé hodnotí konkrétní jídla
 a přidávají jejich fotky, bez registrace přes anonymní účet.

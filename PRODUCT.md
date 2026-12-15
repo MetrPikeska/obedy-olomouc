@@ -42,7 +42,7 @@ The unit of rating is the dish, not the restaurant. "Svíčková v Hostinci X" g
 - Name: Obědy Olomouc.
 - Identity is local to Olomouc, not a generic food app.
 - Must not look like corporate food delivery (Wolt, Foodora, Bolt Food).
-- Semester project of KGI/ACART, Palacký University Olomouc, 2026 (team Hrbáček, Koutník, Tobola, Lípová, Mikeska). Possible public launch after the semester.
+- Semester project of KGI/ACART, Palacký University Olomouc, 2026 (team Mikeska, Hrbáček, Koutník, Tobola, Lípová). Possible public launch after the semester.
 
 ## Evidence on Hand
 

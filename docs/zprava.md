@@ -1,7 +1,7 @@
 ---
 title: "Obědy Olomouc"
 subtitle: "Semestrální projekt KGI/ACART, zimní semestr 2026/27"
-author: "Hrbáček, Koutník, Tobola, Lípová, Mikeska"
+author: "Mikeska, Hrbáček, Koutník, Tobola, Lípová"
 date: "prosinec 2026"
 lang: cs
 ---
@@ -221,8 +221,8 @@ Ověřili jsme ho 3. 12. 2026 s Claude Code. Na dotaz „Kam dnes na oběd do 10
 
 | Člen týmu | Práce |
 | --- | --- |
+| Mikeska | *doplnit* |
 | Hrbáček | *doplnit* |
 | Koutník | *doplnit* |
 | Tobola | *doplnit* |
 | Lípová | *doplnit* |
-| Mikeska | *doplnit* |

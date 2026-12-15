@@ -15,8 +15,12 @@ export default function About() {
     <article className="mx-auto my-6 max-w-2xl space-y-4 bg-sheet px-5 py-8 text-[1.05rem] leading-relaxed shadow-[0_1px_2px_rgb(0_0_0/0.12),0_6px_24px_rgb(0_0_0/0.06)] md:px-10">
       <h1 className="font-sign text-5xl font-bold leading-none">O projektu</h1>
       <p>
-        Obědy Olomouc je semestrální projekt předmětu KGI/ACART na Univerzitě Palackého. Autoři: Hrbáček, Koutník,
-        Tobola, Lípová, Mikeska.
+        Obědy Olomouc je semestrální projekt předmětu KGI/ACART na Univerzitě Palackého. Autoři: Mikeska, Hrbáček,
+        Koutník, Tobola, Lípová. Zdrojový kód je na GitHubu:{" "}
+        <a className="underline hover:text-route" href="https://github.com/MetrPikeska/obedy-olomouc">
+          MetrPikeska/obedy-olomouc
+        </a>
+        .
       </p>
       <h2 className="!mt-8 border-t-2 border-ink pt-3 font-sign text-2xl font-bold">Odkud jsou data</h2>
       <ul className="list-[square] marker:text-route space-y-1 pl-5">

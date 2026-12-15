@@ -78,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="bg-board text-[0.8rem] text-[#b9bec6]">
           <div className="mx-auto flex max-w-[1600px] flex-wrap gap-x-6 gap-y-1 px-4 py-4">
             <span>Semestrální projekt KGI/ACART, UP Olomouc 2026</span>
+            <a className="underline hover:text-led" href="https://github.com/MetrPikeska/obedy-olomouc">GitHub</a>
             <span>
               Podniky ©{" "}
               <a className="underline hover:text-led" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{" "}
