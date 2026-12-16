@@ -2351,8 +2351,8 @@
   "website": "https://neobycejnebistro.choiceqr.com/menu",
   "phone": "+420 733 137 525",
   "vegetarian": "yes",
-  "menicka_id": 8849,
-  "slug": "neobycejne-bistro"
+  "slug": "neobycejne-bistro",
+  "menicka_id": null
  },
  {
   "osm_id": "n14087572843",
@@ -2711,8 +2711,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5290,
-  "slug": "m-d-original-1869"
+  "slug": "m-d-original-1869",
+  "menicka_id": null
  },
  {
   "osm_id": "n2054222501",
@@ -3191,8 +3191,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 6157,
-  "slug": "porto"
+  "slug": "porto",
+  "menicka_id": null
  },
  {
   "osm_id": "n26111199",
@@ -4961,8 +4961,8 @@
   "website": "http://www.umorice.cz",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5299,
-  "slug": "u-morice"
+  "slug": "u-morice",
+  "menicka_id": null
  },
  {
   "osm_id": "n7218562126",
@@ -5261,8 +5261,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5294,
-  "slug": "captain-morgan"
+  "slug": "captain-morgan",
+  "menicka_id": null
  },
  {
   "osm_id": "n902681389",
@@ -5336,8 +5336,8 @@
   "website": "https://ristorantepollo.cz",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5300,
-  "slug": "ristorante-pollo"
+  "slug": "ristorante-pollo",
+  "menicka_id": null
  },
  {
   "osm_id": "n9147881243",
