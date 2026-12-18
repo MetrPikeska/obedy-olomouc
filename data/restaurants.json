@@ -5006,8 +5006,8 @@
   "website": null,
   "phone": null,
   "vegetarian": "yes",
-  "menicka_id": 8239,
-  "slug": "zdravicko"
+  "slug": "zdravicko",
+  "menicka_id": null
  },
  {
   "osm_id": "n7727081985",
