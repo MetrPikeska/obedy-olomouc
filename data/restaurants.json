@@ -26,8 +26,8 @@
   "website": "http://www.konvikt-olomouc.cz",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 7046,
-  "slug": "cafe-restaurant-konvikt"
+  "slug": "cafe-restaurant-konvikt",
+  "menicka_id": null
  },
  {
   "osm_id": "n1026642723",
@@ -2111,8 +2111,8 @@
   "website": "http://www.restauraceumacku.cz/",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5315,
-  "slug": "u-macku"
+  "slug": "u-macku",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970695732",
@@ -2621,8 +2621,8 @@
   "website": null,
   "phone": "+420 724 667 307",
   "vegetarian": null,
-  "menicka_id": 8776,
-  "slug": "sokolka"
+  "slug": "sokolka",
+  "menicka_id": null
  },
  {
   "osm_id": "n1905286033",
@@ -4076,8 +4076,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 9691,
-  "slug": "pashupati"
+  "slug": "pashupati",
+  "menicka_id": null
  },
  {
   "osm_id": "n4355140598",
@@ -5021,8 +5021,8 @@
   "website": "https://www.cafenewone.cz",
   "phone": "+420731592200",
   "vegetarian": null,
-  "menicka_id": 6151,
-  "slug": "cafe-new-one"
+  "slug": "cafe-new-one",
+  "menicka_id": null
  },
  {
   "osm_id": "n773862036",
@@ -5863,20 +5863,5 @@
   "vegetarian": null,
   "menicka_id": 9433,
   "slug": "city-inn-hotel-olomouc"
- },
- {
-  "osm_id": null,
-  "name": "La Padella Olomouc",
-  "amenity": "restaurant",
-  "lat": 49.5964889,
-  "lon": 17.2608641,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 10267,
-  "slug": "la-padella-olomouc"
  }
 ]
