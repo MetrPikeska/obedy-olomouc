@@ -4076,8 +4076,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "pashupati",
-  "menicka_id": null
+  "menicka_id": 9691,
+  "slug": "pashupati"
  },
  {
   "osm_id": "n4355140598",
@@ -5863,5 +5863,20 @@
   "vegetarian": null,
   "menicka_id": 9433,
   "slug": "city-inn-hotel-olomouc"
+ },
+ {
+  "osm_id": null,
+  "name": "Bombay Express",
+  "amenity": "restaurant",
+  "lat": 49.5865306,
+  "lon": 17.2587695,
+  "address": null,
+  "cuisine": null,
+  "opening_hours": null,
+  "website": null,
+  "phone": null,
+  "vegetarian": null,
+  "menicka_id": 9575,
+  "slug": "bombay-express-2"
  }
 ]
