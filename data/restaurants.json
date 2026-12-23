@@ -2186,8 +2186,8 @@
   "website": "https://www.restauraceumlyna.cz",
   "phone": "+420 606 022 032",
   "vegetarian": null,
-  "menicka_id": 5909,
-  "slug": "restaurace-u-mlyna"
+  "slug": "restaurace-u-mlyna",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970696410",
@@ -2441,8 +2441,8 @@
   "website": "https://www.hostinec-moritz.cz/",
   "phone": "+420585205560",
   "vegetarian": null,
-  "menicka_id": 7045,
-  "slug": "hostinsky-pivovar-moritz-2"
+  "slug": "hostinsky-pivovar-moritz-2",
+  "menicka_id": null
  },
  {
   "osm_id": "n1419217771",
@@ -5261,8 +5261,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5294,
-  "slug": "captain-morgan"
+  "slug": "captain-morgan",
+  "menicka_id": null
  },
  {
   "osm_id": "n902681389",
@@ -5758,51 +5758,6 @@
   "vegetarian": null,
   "slug": "sniday",
   "menicka_id": null
- },
- {
-  "osm_id": null,
-  "name": "Hotel Senimo",
-  "amenity": "restaurant",
-  "lat": 49.5996667,
-  "lon": 17.27375,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 5551,
-  "slug": "hotel-senimo"
- },
- {
-  "osm_id": null,
-  "name": "Restaurant Pension Caruso",
-  "amenity": "restaurant",
-  "lat": 49.5745172,
-  "lon": 17.2581194,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 5927,
-  "slug": "restaurant-pension-caruso"
- },
- {
-  "osm_id": null,
-  "name": "Gastroflash",
-  "amenity": "restaurant",
-  "lat": 49.5892975,
-  "lon": 17.2335408,
-  "address": null,
-  "cuisine": null,
-  "opening_hours": null,
-  "website": null,
-  "phone": null,
-  "vegetarian": null,
-  "menicka_id": 6129,
-  "slug": "gastroflash"
  },
  {
   "osm_id": null,
