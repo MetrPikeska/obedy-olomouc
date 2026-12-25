@@ -1,0 +1,132 @@
+[
+ {
+  "menicka_id": 7070,
+  "name": "Restaurace Queen",
+  "url": "https://www.menicka.cz/7070-restaurace-queen.html",
+  "soups": [
+   "Bez menu"
+  ],
+  "mains": [],
+  "lat": 49.5805526,
+  "lon": 17.2345349
+ },
+ {
+  "menicka_id": 6157,
+  "name": "Restaurace Porto",
+  "url": "https://www.menicka.cz/6157-restaurace-porto.html",
+  "soups": [
+   "Zeleninnový vývar s těstovinouzdarma !!!!"
+  ],
+  "mains": [
+   {
+    "name": "Penne alla Arrabbiata (drcená rajčata, česnek, chilli, bazalka) sypané parmazánem",
+    "price": 139
+   },
+   {
+    "name": "ks Pečené kuřecí paličky na másle, hrášková rýže",
+    "price": 159
+   },
+   {
+    "name": "Domácí bramborák plněný masovou směsí se strouhaným sýrem",
+    "price": 159
+   },
+   {
+    "name": "Míchaný zeleninový salát s triem sýrů (niva, gouda, camembert), jogurtový dresing, domácí pita chléb",
+    "price": 159
+   },
+   {
+    "name": "Vídeňský hovězí guláš, houskové knedlíky",
+    "price": 179
+   },
+   {
+    "name": "PIZZA 31cm OLOMOUCIANA (mozzarella, tomat, oregáno, tvarůžky, slanina, klobása, česnek, cibule)",
+    "price": 199
+   },
+   {
+    "name": "Smažený duel řízků (kuřecí prsa a vepřová kotleta) s domácím bramborovým salátem s majonézou",
+    "price": 199
+   },
+   {
+    "name": "Kuřecí steak CAPRESE (rajče, mozarella, bazalkové pesto), belgické hranolky",
+    "price": 199
+   },
+   {
+    "name": "PIKANTNÍ HOVĚZÍ GULÁŠEK zdobený červenou cibulkou a feferonkou, houskový knedlík",
+    "price": 189
+   },
+   {
+    "name": "Tortilla CAESAR, kuřecí maso, dresing, slanina, malé hranolky",
+    "price": 199
+   },
+   {
+    "name": "Salát „CAESAR“, trhané listy římského salátu s kuřecím masem, dresinkem, restovanou slaninou, krutony a hoblinkami parmazánu",
+    "price": 189
+   }
+  ],
+  "lat": 49.5928994,
+  "lon": 17.2778511
+ },
+ {
+  "menicka_id": 7063,
+  "name": "Restaurace – penzion „Farmářská bašta“",
+  "url": "https://www.menicka.cz/7063-restaurace-penzion-farmarska-basta.html",
+  "soups": [
+   "Bramborová"
+  ],
+  "mains": [
+   {
+    "name": "Kuřecí medailonky se šunkou a vejcem, šťouchačky",
+    "price": 172
+   },
+   {
+    "name": "Vepřové rizoto se sýrem, okurka",
+    "price": 162
+   },
+   {
+    "name": "Zvěřinový guláš s křenem a cibulí, houskový knedlík",
+    "price": 192
+   }
+  ],
+  "lat": 49.5790877,
+  "lon": 17.4609307
+ },
+ {
+  "menicka_id": 5697,
+  "name": "Potrefená husa",
+  "url": "https://www.menicka.cz/5697-potrefena-husa.html",
+  "soups": [],
+  "mains": [
+   {
+    "name": "1 1. svátek vánoční",
+    "price": null
+   }
+  ],
+  "lat": 49.5940192,
+  "lon": 17.2528311
+ },
+ {
+  "menicka_id": 8644,
+  "name": "Restaurace Stodola",
+  "url": "https://www.menicka.cz/8644-restaurace-stodola.html",
+  "soups": [
+   "přejeme všem krásné Vánoce"
+  ],
+  "mains": [],
+  "lat": 49.5954774,
+  "lon": 17.2394569
+ },
+ {
+  "menicka_id": 6146,
+  "name": "Bistro Rozmarýny",
+  "url": "https://www.menicka.cz/6146-bistro-rozmaryny.html",
+  "soups": [],
+  "mains": [
+   {
+    "name": "Od 14. 12. 2026 bude bistro zavřene. Těšit se na Vás budeme od 4. 1. 2027. Děkujeme za Vaši milou přízeň. Prožijte klidné svátky. Vaše Rozmarýny.",
+    "price": null
+   }
+  ],
+  "lat": 49.5933456,
+  "lon": 17.2762986
+ }
+]

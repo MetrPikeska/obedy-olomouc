@@ -146,8 +146,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 8191,
-  "slug": "cafe-globus"
+  "slug": "cafe-globus",
+  "menicka_id": null
  },
  {
   "osm_id": "n10584080373",
@@ -2261,8 +2261,8 @@
   "website": "restauraceurytire.com",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5312,
-  "slug": "u-rytire"
+  "slug": "u-rytire",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970696457",
@@ -3821,8 +3821,8 @@
   "website": "http://www.pizza-olomouc.com/",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 7062,
-  "slug": "pizzerie-a-restaurant-olis"
+  "slug": "pizzerie-a-restaurant-olis",
+  "menicka_id": null
  },
  {
   "osm_id": "n3437787248",
