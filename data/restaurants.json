@@ -2996,8 +2996,8 @@
   "website": "https://www.facebook.com/pivnice.queen.olomouc/",
   "phone": "+420 601 310 882",
   "vegetarian": null,
-  "slug": "queen",
-  "menicka_id": null
+  "menicka_id": 7070,
+  "slug": "queen"
  },
  {
   "osm_id": "n2398631882",
@@ -4076,8 +4076,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "slug": "pashupati",
-  "menicka_id": null
+  "menicka_id": 9691,
+  "slug": "pashupati"
  },
  {
   "osm_id": "n4355140598",
@@ -5171,8 +5171,8 @@
   "website": "https://www.opera-caffe.cz/",
   "phone": null,
   "vegetarian": null,
-  "slug": "kavarna-opera",
-  "menicka_id": null
+  "menicka_id": 5849,
+  "slug": "kavarna-opera"
  },
  {
   "osm_id": "n900946388",
@@ -5803,5 +5803,20 @@
   "vegetarian": null,
   "menicka_id": 9433,
   "slug": "city-inn-hotel-olomouc"
+ },
+ {
+  "osm_id": null,
+  "name": "Bombay Express",
+  "amenity": "restaurant",
+  "lat": 49.5865306,
+  "lon": 17.2587695,
+  "address": null,
+  "cuisine": null,
+  "opening_hours": null,
+  "website": null,
+  "phone": null,
+  "vegetarian": null,
+  "menicka_id": 9575,
+  "slug": "bombay-express-2"
  }
 ]
