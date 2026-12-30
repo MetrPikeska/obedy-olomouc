@@ -2351,8 +2351,8 @@
   "website": "https://neobycejnebistro.choiceqr.com/menu",
   "phone": "+420 733 137 525",
   "vegetarian": "yes",
-  "menicka_id": 8849,
-  "slug": "neobycejne-bistro"
+  "slug": "neobycejne-bistro",
+  "menicka_id": null
  },
  {
   "osm_id": "n14087572843",
