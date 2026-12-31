@@ -1,0 +1,406 @@
+[
+ {
+  "menicka_id": 8191,
+  "name": "Restaurace Globus Olomouc",
+  "url": "https://www.menicka.cz/8191-restaurace-globus-olomouc.html",
+  "soups": [
+   "Hovězí vývar s nudlemi",
+   "Kulajda",
+   "Gulášová"
+  ],
+  "mains": [
+   {
+    "name": "Svíčková na smetaně s hovězím masem, houskové knedlíky",
+    "price": 159
+   },
+   {
+    "name": "Krůtí nudličky čínské, dušená rýže",
+    "price": 129
+   },
+   {
+    "name": "Maďarský hovězí guláš, smažené bramboráčky",
+    "price": 175
+   },
+   {
+    "name": "Penne s vepřovým masem, rajčatovou omáčkou, sýr",
+    "price": 99
+   },
+   {
+    "name": "Kuřecí masový závitek, dušená rýže",
+    "price": 149
+   },
+   {
+    "name": "Vepřová sekaná pečeně, šťouchané brambory s cibulkou",
+    "price": 119
+   },
+   {
+    "name": "Srbské kuřecí rizoto se sýrem a okurkou",
+    "price": 109
+   },
+   {
+    "name": "Smažený sýr, smažené hranolky",
+    "price": 129
+   }
+  ],
+  "lat": 49.6015326,
+  "lon": 17.2230731
+ },
+ {
+  "menicka_id": 9433,
+  "name": "City Inn Hotel Olomouc",
+  "url": "https://www.menicka.cz/9433-city-inn-hotel-olomouc.html",
+  "soups": [
+   "Italská rajčatová polévka s bazalkou"
+  ],
+  "mains": [
+   {
+    "name": "Lasagne Bolognese",
+    "price": 169
+   }
+  ],
+  "lat": 49.572425,
+  "lon": 17.2329923
+ },
+ {
+  "menicka_id": 7070,
+  "name": "Restaurace Queen",
+  "url": "https://www.menicka.cz/7070-restaurace-queen.html",
+  "soups": [
+   "Bez menu"
+  ],
+  "mains": [],
+  "lat": 49.5805526,
+  "lon": 17.2345349
+ },
+ {
+  "menicka_id": 6157,
+  "name": "Restaurace Porto",
+  "url": "https://www.menicka.cz/6157-restaurace-porto.html",
+  "soups": [
+   "Srbská čorbazdarma"
+  ],
+  "mains": [
+   {
+    "name": "Zapékané francouzské brambory s uzeným masem, okurek",
+    "price": 159
+   },
+   {
+    "name": "Kuřecí stehno na paprice, těstoviny",
+    "price": 159
+   },
+   {
+    "name": "Smažený uzený sýr s anglickou slaninou, vařené brambory, tatarská omáčka",
+    "price": 169
+   },
+   {
+    "name": "Pestrý zeleninový salát s krůtím masem marinovaným v jogurtu a česneku, zálivka, pita chléb",
+    "price": 159
+   },
+   {
+    "name": "PIKANTNÍ HOVĚZÍ GULÁŠEK zdobený červenou cibulkou a feferonkou, houskový knedlík",
+    "price": 189
+   },
+   {
+    "name": "PIZZA 31cm Clasic (mozarella, tomatové sugo, šunka)",
+    "price": 179
+   },
+   {
+    "name": "Smažený duel řízků (kuřecí prsa a vepřová kotleta) s domácím bramborovým salátem s majonézou",
+    "price": 199
+   }
+  ],
+  "lat": 49.5928994,
+  "lon": 17.2778511
+ },
+ {
+  "menicka_id": 5312,
+  "name": "Restaurace U Rytíře",
+  "url": "https://www.menicka.cz/5312-restaurace-u-rytire.html",
+  "soups": [
+   "kuřecí s těstovinou"
+  ],
+  "mains": [
+   {
+    "name": "Kuřecí Ondráš, míchaný zeleninový salát",
+    "price": 165
+   },
+   {
+    "name": "Smažený sýr, vařené brambory, tatarka",
+    "price": 165
+   },
+   {
+    "name": "Zeleninový salát se smaženými kuřecími řízečky",
+    "price": 165
+   }
+  ],
+  "lat": 49.5937464,
+  "lon": 17.2219522
+ },
+ {
+  "menicka_id": 5309,
+  "name": "Restaurace KIKIRIKI",
+  "url": "https://www.menicka.cz/5309-restaurace-kikiriki.html",
+  "soups": [
+   "Přejeme Vám všem krásné svátky a vše dobré do nového roku.",
+   "Děkujeme za důvěru a budeme se na Vás těšit!"
+  ],
+  "mains": [],
+  "lat": 49.5926606,
+  "lon": 17.2504367
+ },
+ {
+  "menicka_id": 5300,
+  "name": "Ristorante Pollo",
+  "url": "https://www.menicka.cz/5300-ristorante-pollo.html",
+  "soups": [
+   "ČESNEKOVÁ s chlebovými krutony",
+   "DRŮBEŽÍ VÝVAR s játrovými knedlíčky, masem, zeleninou a nudlemi"
+  ],
+  "mains": [
+   {
+    "name": "SILVESTROVSKÝ GULÁŠ S BRAMBORÁČKY - tradiční hovězí guláš s libovým masem, podávaný s čerstvou červenou cibulkou, našimi bramboráčky NEBO houskovým knedlíkem",
+    "price": 189
+   },
+   {
+    "name": "INVOLTINI DI TACCHINO - roláda z krůtích prsou se šunkou a mozzarellou, podávaná na italských těstovinách s gorgonzolovou omáčkou a listovým špenátem, sypané parmazánem",
+    "price": 189
+   },
+   {
+    "name": "ŘÍZEK Z VEPŘOVÉ KOTLETY - smažený v trojobalu, podávaný s máslovou bramborovou kaší",
+    "price": 185
+   },
+   {
+    "name": "STÁLÁ NABÍDKA: CAESAR SALÁT - grilovaná kuřecí prsa na cézar salátu z římského salátu s naším cézar dresinkem, krutony, restovanou anglickou slaninou a parmezánem",
+    "price": 225
+   },
+   {
+    "name": "STÁLÁ NABÍDKA: SALMONE CON VERDURE 180g - filet z lososa podávaný na grilované středomořské zelenině (cuketa, lilek, barevná paprika, červená cibule) s naší pečenou pizzetou",
+    "price": 299
+   },
+   {
+    "name": "PIZZA 1: ŠUNKOVÁ PIKANT - omáčka z rajčat San Marzano, mozzarella, šunka, krájené beraní rohy, sušené chilli",
+    "price": 225
+   },
+   {
+    "name": "PIZZA 2: CON PROSCIUTTO CRUDO - omáčka z rajčat San Marzano, mozzarella, sušená italská šunka, rukola, olivový olej, strouhaný parmazán",
+    "price": 245
+   },
+   {
+    "name": "NA MALÝ HLAD: BOLOŇSKÉ ŠPAGETY - italské špagety podávané s naší boloňskou omáčkou, sypané strouhaným parmazánem",
+    "price": 135
+   },
+   {
+    "name": "NA MALÝ HLAD: MINI PIZZA S VENTRICINOU - rajčatová omáčka, mozzarella, italský salám Ventricina",
+    "price": 135
+   }
+  ],
+  "lat": 49.5837186,
+  "lon": 17.225885
+ },
+ {
+  "menicka_id": 5294,
+  "name": "Morgans restaurant",
+  "url": "https://www.menicka.cz/5294-morgans-restaurant.html",
+  "soups": [
+   "Krémová zeleninová"
+  ],
+  "mains": [
+   {
+    "name": "Kuřecí gyros s česnekovým dipem, smažené hranolky",
+    "price": 155
+   },
+   {
+    "name": "Steak z vepřové kotlety na přírodní omáččce, pečené brambory",
+    "price": 150
+   },
+   {
+    "name": "Smažený sýr, vařené brambory s pažitkou, domácí tatarská omáčka",
+    "price": 170
+   },
+   {
+    "name": "Hovězí pečeně na pepři, jasmínová rýže sypaná jarní cibulkou",
+    "price": 185
+   },
+   {
+    "name": "Hovězí tatarský biftek s asijskou zálivkou, plátky česneku a hořčičným semínkem, smažené topinky",
+    "price": 189
+   }
+  ],
+  "lat": 49.5917522,
+  "lon": 17.2503975
+ },
+ {
+  "menicka_id": 5849,
+  "name": "Opera Caffe",
+  "url": "https://www.menicka.cz/5849-opera-caffe.html",
+  "soups": [
+   "Zuppa d"
+  ],
+  "mains": [
+   {
+    "name": "Linguine aglio, olio e pollo",
+    "price": 219
+   },
+   {
+    "name": "Pizza prosciutto e funghi",
+    "price": 199
+   },
+   {
+    "name": "Risotto cremoso all",
+    "price": 299
+   }
+  ],
+  "lat": 49.5931287,
+  "lon": 17.250572
+ },
+ {
+  "menicka_id": 8644,
+  "name": "Restaurace Stodola",
+  "url": "https://www.menicka.cz/8644-restaurace-stodola.html",
+  "soups": [
+   "Dnes pro vás vaříme celý den z jídelního lístku",
+   "Stavte se za námi, těšíme se."
+  ],
+  "mains": [
+   {
+    "name": "Vepřový vrabec : Vepřový vrabec · špičaté zelí na miso másle · silný výpek · bramborovo-špenátový knedlík",
+    "price": 299
+   },
+   {
+    "name": "Kulajda s brambory grenaille a zastřeným vejcem 330ml / vege",
+    "price": 95
+   },
+   {
+    "name": "Tuňák s topinamburem: Tuňák · topinamburový krém · česnekový crème fraîche · wasabi jikry",
+    "price": 399
+   },
+   {
+    "name": "a mnoho dalšího. Přijďte si pochutnat!",
+    "price": null
+   },
+   {
+    "name": "děkujeme za přízeň",
+    "price": null
+   }
+  ],
+  "lat": 49.5954774,
+  "lon": 17.2394569
+ },
+ {
+  "menicka_id": 5697,
+  "name": "Potrefená husa",
+  "url": "https://www.menicka.cz/5697-potrefena-husa.html",
+  "soups": [
+   "česneková s chlebovými krutony"
+  ],
+  "mains": [
+   {
+    "name": "ŘÍZEČKY Z VEPŘOVÉ PANENKY se šťouchanými bramborami s cibulkou",
+    "price": 186
+   },
+   {
+    "name": "KUŘECÍ PRSO PLNĚNÉ HERMELÍNEM, s grilovanou polentou",
+    "price": 185
+   },
+   {
+    "name": "STEAK Z VEPŘOVÉ KOTLETY s hříbkovým ragú a bramborovými gnocchi",
+    "price": 269
+   },
+   {
+    "name": "MAXI ŠPANĚLSKÝ PTÁČEK s dušenou rýží",
+    "price": 279
+   },
+   {
+    "name": "Salát pikantní salát z kysaného zelí",
+    "price": 49
+   },
+   {
+    "name": "Dezert dezert z naší cukrárny",
+    "price": 121
+   },
+   {
+    "name": "Nápoj staropramen extra chmel šnyt",
+    "price": 41
+   },
+   {
+    "name": "Nápoj čepovaná malinovka",
+    "price": 26
+   }
+  ],
+  "lat": 49.5940192,
+  "lon": 17.2528311
+ },
+ {
+  "menicka_id": 9691,
+  "name": "PASHUPATI INDICKÁ A NEPALSKÁ RESTAURACE",
+  "url": "https://www.menicka.cz/9691-pashupati-indicka-a-nepalska-restaurace.html",
+  "soups": [
+   "Dal soup / čočková polévka"
+  ],
+  "mains": [
+   {
+    "name": "Papadum",
+    "price": null
+   },
+   {
+    "name": "Onion bhaji / cíbulové bhaji alg 1",
+    "price": null
+   },
+   {
+    "name": "Chicken mango / kuřecí mango alg 7, 8",
+    "price": null
+   },
+   {
+    "name": "Tandoori chicken / tandoori grílovaní kuře🌶🌶 alg 7",
+    "price": null
+   },
+   {
+    "name": "Tinda masala / cuketa masala alg 7, 8",
+    "price": null
+   },
+   {
+    "name": "Dal makhani / maslová čočká alg 7, 8",
+    "price": null
+   },
+   {
+    "name": "Rice / rýže",
+    "price": null
+   },
+   {
+    "name": "Nan / indický chleb alg 1, 7",
+    "price": null
+   },
+   {
+    "name": "Salad",
+    "price": null
+   }
+  ],
+  "lat": 49.5962108,
+  "lon": 17.251167
+ },
+ {
+  "menicka_id": 5310,
+  "name": "Bounty Rock Cafe",
+  "url": "https://www.menicka.cz/5310-bounty-rock-cafe.html",
+  "soups": [
+   "Vaříme pouze dle stálého jídelního lístku"
+  ],
+  "mains": [],
+  "lat": 49.5909703,
+  "lon": 17.2735108
+ },
+ {
+  "menicka_id": 6146,
+  "name": "Bistro Rozmarýny",
+  "url": "https://www.menicka.cz/6146-bistro-rozmaryny.html",
+  "soups": [],
+  "mains": [
+   {
+    "name": "Od 14. 12. 2026 bude bistro zavřene. Těšit se na Vás budeme od 4. 1. 2027. Děkujeme za Vaši milou přízeň. Prožijte klidné svátky. Vaše Rozmarýny.",
+    "price": null
+   }
+  ],
+  "lat": 49.5933456,
+  "lon": 17.2762986
+ }
+]
