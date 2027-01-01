@@ -1,0 +1,101 @@
+[
+ {
+  "menicka_id": 7070,
+  "name": "Restaurace Queen",
+  "url": "https://www.menicka.cz/7070-restaurace-queen.html",
+  "soups": [
+   "Bez menu"
+  ],
+  "mains": [],
+  "lat": 49.5805526,
+  "lon": 17.2345349
+ },
+ {
+  "menicka_id": 9433,
+  "name": "City Inn Hotel Olomouc",
+  "url": "https://www.menicka.cz/9433-city-inn-hotel-olomouc.html",
+  "soups": [],
+  "mains": [
+   {
+    "name": "Šťastný nový rok",
+    "price": null
+   }
+  ],
+  "lat": 49.572425,
+  "lon": 17.2329923
+ },
+ {
+  "menicka_id": 6157,
+  "name": "Restaurace Porto",
+  "url": "https://www.menicka.cz/6157-restaurace-porto.html",
+  "soups": [
+   "08:00 - 22:00"
+  ],
+  "mains": [
+   {
+    "name": "08:00 - 22:00",
+    "price": null
+   },
+   {
+    "name": "08:00 - 22:00",
+    "price": null
+   },
+   {
+    "name": "08:00 - 22:00",
+    "price": null
+   },
+   {
+    "name": "08:00 - 23:00",
+    "price": null
+   },
+   {
+    "name": "09:00 - 23:00",
+    "price": null
+   },
+   {
+    "name": "09:00 - 22:00",
+    "price": null
+   }
+  ],
+  "lat": 49.5928994,
+  "lon": 17.2778511
+ },
+ {
+  "menicka_id": 5309,
+  "name": "Restaurace KIKIRIKI",
+  "url": "https://www.menicka.cz/5309-restaurace-kikiriki.html",
+  "soups": [
+   "Přejeme Vám všem krásné svátky a vše dobré do nového roku.",
+   "Děkujeme za důvěru a budeme se na Vás těšit!"
+  ],
+  "mains": [],
+  "lat": 49.5926606,
+  "lon": 17.2504367
+ },
+ {
+  "menicka_id": 8644,
+  "name": "Restaurace Stodola",
+  "url": "https://www.menicka.cz/8644-restaurace-stodola.html",
+  "soups": [
+   "budeme se těšit v pondělí 4. 1. 2027",
+   "Děkujeme za přízeň"
+  ],
+  "mains": [],
+  "lat": 49.5954774,
+  "lon": 17.2394569
+ },
+ {
+  "menicka_id": 6146,
+  "name": "Bistro Rozmarýny",
+  "url": "https://www.menicka.cz/6146-bistro-rozmaryny.html",
+  "soups": [],
+  "mains": [
+   {
+    "name": "Od 14. 12. 2026 bude bistro zavřene. Těšit se na Vás budeme od 4. 1. 2027. Děkujeme za Vaši milou přízeň. Prožijte klidné svátky. Vaše Rozmarýny.",
+    "price": null
+   }
+  ],
+  "lat": 49.5933456,
+  "lon": 17.2762986
+ }
+]

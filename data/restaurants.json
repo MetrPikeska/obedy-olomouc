@@ -146,8 +146,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 8191,
-  "slug": "cafe-globus"
+  "slug": "cafe-globus",
+  "menicka_id": null
  },
  {
   "osm_id": "n10584080373",
@@ -266,8 +266,8 @@
   "website": "https://www.husa-olomouc.cz/",
   "phone": "585412700",
   "vegetarian": null,
-  "menicka_id": 5697,
-  "slug": "potrefena-husa-olomouc"
+  "slug": "potrefena-husa-olomouc",
+  "menicka_id": null
  },
  {
   "osm_id": "n10829523946",
@@ -2261,8 +2261,8 @@
   "website": "restauraceurytire.com",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5312,
-  "slug": "u-rytire"
+  "slug": "u-rytire",
+  "menicka_id": null
  },
  {
   "osm_id": "n13970696457",
@@ -2741,8 +2741,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5310,
-  "slug": "bounty-rock-cafe"
+  "slug": "bounty-rock-cafe",
+  "menicka_id": null
  },
  {
   "osm_id": "n2205115774",
@@ -4076,8 +4076,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 9691,
-  "slug": "pashupati"
+  "slug": "pashupati",
+  "menicka_id": null
  },
  {
   "osm_id": "n4355140598",
@@ -5171,8 +5171,8 @@
   "website": "https://www.opera-caffe.cz/",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5849,
-  "slug": "kavarna-opera"
+  "slug": "kavarna-opera",
+  "menicka_id": null
  },
  {
   "osm_id": "n900946388",
@@ -5261,8 +5261,8 @@
   "website": null,
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5294,
-  "slug": "captain-morgan"
+  "slug": "captain-morgan",
+  "menicka_id": null
  },
  {
   "osm_id": "n902681389",
@@ -5336,8 +5336,8 @@
   "website": "https://ristorantepollo.cz",
   "phone": null,
   "vegetarian": null,
-  "menicka_id": 5300,
-  "slug": "ristorante-pollo"
+  "slug": "ristorante-pollo",
+  "menicka_id": null
  },
  {
   "osm_id": "n9147881243",
